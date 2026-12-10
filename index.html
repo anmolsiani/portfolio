@@ -23,23 +23,25 @@
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.9;
+      opacity: 0.55;
       contain: strict;
     }
 
     :root {
-      --bg: #fafaf8;
-      --bg2: #f4f1ec;
-      --bg3: #ede9e2;
-      --orange: #f56a00;
-      --orange2: #ff8c2a;
-      --orange3: #ffd4a8;
-      --orange4: #fff0e0;
+      --bg: #fffaf3;
+      --bg2: #fff4e8;
+      --bg3: #ffe8cf;
+      --orange: #ff6a00;
+      --orange2: #ffa02e;
+      --orange3: #ffd9ad;
+      --orange4: #fff1e0;
       --dark: #1a1209;
       --dark2: #2e1f08;
       --mid: #7a6040;
       --border: rgba(245, 106, 0, 0.18);
       --mono: 'Inconsolata', 'Space Mono', monospace;
+      --head: 'Syne', 'Inconsolata', sans-serif;
+      --orange-dim: rgba(255, 106, 0, 0.35);
       /* Legacy compat for other sections */
       --text: var(--dark);
       --text-dim: var(--mid);
@@ -80,6 +82,7 @@
     html {
       font-size: 16px;
       -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
     }
 
     body {
@@ -2055,626 +2058,9 @@
       transform: scale(1.05)
     }
 
-    /* ── PROJECTS ── */
-    #projects {
-      padding: 0;
-      position: relative;
-      /* Extended height for 6 projects */
-      height: 700vh;
-    }
+    /* ── PROJECTS — Works Wheel showcase styles are near the end of this stylesheet ── */
 
-    .projects-sticky {
-      position: sticky;
-      top: 0;
-      width: 100%;
-      height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      padding: 0 4rem;
-      perspective: 2000px;
-    }
-
-    .proj-card {
-      position: absolute;
-      width: 85vw;
-      max-width: 1200px;
-      height: 70vh;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0;
-      overflow: hidden;
-      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.1);
-      pointer-events: all;
-      opacity: 0;
-      transform: translateY(120px);
-      will-change: transform, opacity;
-      transition:
-        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.6s ease,
-        width 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-        height 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-        border-radius 0.7s ease,
-        box-shadow 0.7s ease;
-      z-index: 10;
-      contain: content;
-    }
-
-    /* CENTER STAGE (Active) */
-    .proj-card.active {
-      opacity: 1;
-      transform: translateY(0) rotateX(0) rotateY(0);
-      z-index: 30;
-    }
-
-    /* PEELING STATE (Notebook style) */
-    .proj-card.peeling {
-      opacity: 0.9;
-      transform-origin: left center;
-      z-index: 35;
-    }
-
-    /* DOCKED STYLE (Thumbnail) */
-    .proj-card.docked {
-      width: 220px !important;
-      height: 50px !important;
-      border-radius: 8px !important;
-      border-left: 4px solid var(--orange) !important;
-      background: var(--bg2) !important;
-      box-shadow: -10px 10px 30px rgba(0, 0, 0, 0.2) !important;
-      opacity: 0.95;
-      transform: rotateY(-15deg) !important;
-      transform-origin: left center;
-      grid-template-columns: 1fr !important;
-      padding: 0 1rem;
-      align-items: center;
-      display: flex;
-      gap: 0.8rem;
-      left: 1rem !important;
-      z-index: 50;
-    }
-
-    .proj-card.docked .pc-left,
-    .proj-card.docked .pc-desc,
-    .proj-card.docked .pc-tech,
-    .proj-card.docked .pc-link,
-    .proj-card.docked .pc-idx {
-      display: none !important;
-    }
-
-    .proj-card.docked .pc-right {
-      padding: 0 !important;
-      display: flex !important;
-      flex-direction: row !important;
-      align-items: center !important;
-      gap: 0.5rem;
-    }
-
-    .proj-card.docked .pc-name {
-      font-size: 0.7rem !important;
-      margin: 0 !important;
-      white-space: nowrap;
-      color: var(--dark);
-      letter-spacing: 1px;
-    }
-
-    /* Specific Dock Positions */
-    .proj-card.docked-p1 {
-      top: 15vh !important;
-      transition: top 0.4s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .proj-card.docked-p1.shifted {
-      top: 10vh !important;
-    }
-
-    .proj-card.docked-p2 {
-      top: 23vh !important;
-    }
-
-    .proj-card.docked-p3 {
-      top: 31vh !important;
-    }
-
-    .proj-card.docked-p4 {
-      top: 39vh !important;
-    }
-
-    .proj-card.docked-p5 {
-      top: 47vh !important;
-    }
-
-    .proj-card.docked-p6 {
-      top: 55vh !important;
-    }
-
-    /* Left side: visual/preview */
-    .pc-left {
-      position: relative;
-      background: var(--surface);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-right: 1px solid var(--border);
-    }
-
-    .pc-left-bg {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 6s linear;
-    }
-
-    .proj-card:hover .pc-left-bg {
-      transform: scale(1.08)
-    }
-
-    .pc-ghost {
-      font-family: var(--head);
-      font-size: clamp(6rem, 12vw, 14rem);
-      font-weight: 800;
-      color: transparent;
-      -webkit-text-stroke: 1px rgba(0, 0, 0, 0.05);
-      letter-spacing: -6px;
-      user-select: none;
-      transition: -webkit-text-stroke .8s, transform .8s;
-    }
-
-    .proj-card.active .pc-ghost {
-      -webkit-text-stroke: 1px rgba(255, 102, 0, 0.15);
-      transform: scale(1.05)
-    }
-
-    .pc-left-glow {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transition: opacity .6s;
-      pointer-events: none;
-    }
-
-    .proj-card.active .pc-left-glow {
-      opacity: 1
-    }
-
-    .pc-badge {
-      position: absolute;
-      top: 1.5rem;
-      left: 1.5rem;
-      font-size: .55rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      padding: .35rem .8rem;
-      border-radius: 3px;
-    }
-
-    .pc-page-num {
-      position: absolute;
-      bottom: 1.5rem;
-      right: 1.5rem;
-      font-family: var(--head);
-      font-size: 5rem;
-      font-weight: 800;
-      color: transparent;
-      -webkit-text-stroke: 1px rgba(255, 102, 0, 0.1);
-      line-height: 1;
-      user-select: none;
-    }
-
-    /* scan line on preview */
-    .pc-left::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0, 0, 0, 0.02) 3px, rgba(0, 0, 0, 0.02) 4px);
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    /* corner accent */
-    .pc-left::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 80px;
-      height: 80px;
-      background: linear-gradient(135deg, rgba(255, 102, 0, 0.1), transparent 60%);
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    /* Right side: info */
-    .pc-right {
-      padding: 3rem 3.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      position: relative;
-    }
-
-    .pc-right::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 200px;
-      height: 200px;
-      background: radial-gradient(circle, rgba(109, 200, 73, .05), transparent 70%);
-      pointer-events: none;
-    }
-
-    .pc-idx {
-      font-size: .65rem;
-      color: var(--text-dim);
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      gap: .8rem;
-    }
-
-    .pc-idx::before {
-      content: '';
-      width: 24px;
-      height: 1px;
-      background: var(--orange);
-      box-shadow: 0 0 8px var(--orange);
-    }
-
-    .pc-name {
-      font-family: var(--head);
-      font-size: clamp(3rem, 5vw, 5.5rem);
-      font-weight: 800;
-      letter-spacing: -3px;
-      line-height: .9;
-      margin-bottom: 1.5rem;
-      transition: color .4s;
-    }
-
-    .proj-card.active .pc-name {
-      color: var(--orange);
-      text-shadow: 0 0 40px rgba(255, 102, 0, 0.2)
-    }
-
-    .pc-desc {
-      font-size: .88rem;
-      line-height: 1.9;
-      color: var(--dark);
-      margin-bottom: 1.8rem;
-      max-width: 380px;
-    }
-
-    .pc-tech {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .5rem;
-      margin-bottom: 2rem;
-    }
-
-    .pc-link {
-      display: inline-flex;
-      align-items: center;
-      gap: .6rem;
-      font-size: .72rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      font-weight: 700;
-      color: var(--text);
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 4px;
-      transition: all .4s cubic-bezier(.16, 1, .3, 1);
-      width: fit-content;
-    }
-
-    .pc-link:hover {
-      color: var(--orange);
-      border-color: var(--orange);
-      transform: translateX(6px)
-    }
-
-    .pc-link .arr {
-      transition: transform .4s cubic-bezier(.16, 1, .3, 1)
-    }
-
-    .pc-link:hover .arr {
-      transform: translate(8px, -8px)
-    }
-
-    .proj-dots {
-      position: fixed;
-      right: 2rem;
-      top: 50%;
-      transform: translateY(-50%);
-      display: flex;
-      flex-direction: column;
-      gap: .6rem;
-      z-index: 500;
-      opacity: 0;
-      transition: opacity .5s;
-      pointer-events: none;
-    }
-
-    .proj-dots.visible {
-      opacity: 1;
-      pointer-events: all
-    }
-
-    .proj-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgba(0, 0, 0, 0.1);
-      border: 1px solid rgba(0, 0, 0, 0.2);
-      cursor: pointer;
-      transition: all .4s cubic-bezier(.16, 1, .3, 1);
-      pointer-events: all;
-    }
-
-    .proj-dot.on {
-      background: var(--orange);
-      box-shadow: 0 0 12px var(--orange);
-      transform: scale(1.4);
-    }
-
-    /* Sticky scroll spacer — gives each page room to stick */
-    .proj-spacer {
-      height: 70vh;
-      display: block
-    }
-
-    /* ── SKILLS v3.0 — NEURAL MATRIX ── */
-    #skills {
-      background: var(--bg);
-      position: relative;
-      perspective: 1200px; /* Enable 3D for grid items */
-    }
-
-    .skills-header {
-      padding: 100px 40px 60px;
-      position: relative;
-    }
-
-    .skills-header h2 {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(48px, 9vw, 110px);
-      font-weight: 800;
-      line-height: 0.9;
-      letter-spacing: -0.04em;
-      color: var(--dark);
-      margin: 0;
-    }
-
-    .skills-header h2 span {
-      color: var(--orange);
-      display: block;
-      font-style: italic;
-      transform: skewX(-10deg);
-    }
-
-    .noise-dots {
-      position: absolute;
-      top: 0; right: 0; width: 60%; height: 100%;
-      background-image: radial-gradient(circle, var(--orange) 1px, transparent 1px);
-      background-size: 32px 32px;
-      opacity: 0.12;
-      pointer-events: none;
-    }
-
-    .skills-grid-v3 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
-      padding: 0 40px 100px;
-    }
-    
-    @media(max-width: 900px) {
-      .skills-grid-v3 {
-        grid-template-columns: 1fr;
-        padding: 0 1.2rem 4rem;
-        gap: 1.5rem;
-      }
-      .skills-header {
-        padding: 4rem 1.2rem 2rem;
-      }
-    }
-
-    /* Staggered Reveal Animation */
-    .skill-card-v3.rv {
-      opacity: 0;
-      transform: translateY(50px) rotateX(10deg);
-      transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
-      transition-delay: calc(var(--idx, 0) * 0.12s);
-    }
-
-    .skill-card-v3.rv.in {
-      opacity: 1;
-      transform: translateY(0) rotateX(0);
-    }
-
-    .skill-card-v3 {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 3.5rem 3rem;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-                  box-shadow 0.5s ease,
-                  border-color 0.4s ease,
-                  background 0.5s ease;
-      contain: content;
-    }
-
-    .skill-card-v3:hover {
-      background: var(--surface);
-      z-index: 10;
-      transform: translateY(-5px);
-      box-shadow: 0 30px 60px rgba(0,0,0,0.12), inset 0 0 0 1px var(--orange);
-      border-color: var(--orange2);
-    }
-
-    .skill-card-v3::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 4px; height: 100%;
-      background: linear-gradient(to bottom, var(--orange2), var(--orange));
-      transform: scaleY(0);
-      transform-origin: top;
-      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .skill-card-v3:hover::before { transform: scaleY(1); }
-
-    .matrix-bg-text-v3 {
-      position: absolute;
-      top: -20px; right: -20px;
-      font-family: var(--mono);
-      font-size: 8rem;
-      font-weight: 900;
-      color: var(--dark);
-      opacity: 0.03;
-      pointer-events: none;
-      user-select: none;
-      transform: rotate(10deg);
-      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), color 0.6s ease;
-      z-index: 0;
-    }
-    .skill-card-v3:hover .matrix-bg-text-v3 {
-      opacity: 0.08;
-      transform: rotate(0deg) scale(1.1);
-      color: var(--orange);
-    }
-
-    .card-header-v3 {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      margin-bottom: 2.5rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .card-icon-v3 {
-      width: 56px; height: 56px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-size: 1.5rem;
-      color: var(--orange);
-      background: var(--bg3);
-      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .skill-card-v3:hover .card-icon-v3 {
-      background: var(--orange);
-      border-color: var(--orange);
-      color: #fff;
-      transform: rotate(10deg) scale(1.08);
-      box-shadow: 0 10px 20px rgba(255,102,0,0.3);
-    }
-
-    .card-title-v3 {
-      font-family: var(--head);
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--dark);
-      letter-spacing: -0.5px;
-    }
-
-    .skills-list-v3 {
-      display: flex;
-      flex-direction: column;
-      gap: 1.2rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .skill-tag-v3 {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      color: var(--dark);
-      padding: 0.6rem 0;
-      position: relative;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .skill-tag-v3:last-child {
-      border-bottom: none;
-    }
-
-    .skill-tag-v3 span:nth-child(1) {
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      flex: 1;
-    }
-
-    /* Progress bar for skill levels */
-    .skill-tag-v3::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--orange), var(--orange2));
-      width: 0;
-      transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 0 10px var(--orange);
-    }
-
-    .skill-card-v3:hover .skill-tag-v3::after {
-      width: var(--skill-width, 80%);
-    }
-
-    /* Set different widths based on skill level */
-    .skill-tag-v3:has(.tag-level-v3:contains("EXPERT"))::after {
-      --skill-width: 95%;
-    }
-    .skill-tag-v3:has(.tag-level-v3:contains("ADVANCED"))::after {
-      --skill-width: 80%;
-    }
-    .skill-tag-v3:has(.tag-level-v3:contains("INTERMEDIATE"))::after {
-      --skill-width: 65%;
-    }
-
-    .tag-dot-v3 {
-      width: 6px; height: 6px;
-      background: var(--orange);
-      border-radius: 50%;
-      box-shadow: 0 0 8px var(--orange);
-    }
-
-    .tag-level-v3 {
-      font-size: 0.65rem;
-      letter-spacing: 1px;
-      color: var(--text-dim);
-      background: var(--bg2);
-      padding: 0.3rem 0.6rem;
-      border-radius: 4px;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      transition: all 0.3s ease;
-    }
-
-    .skill-card-v3:hover .tag-level-v3 {
-      border-color: var(--orange);
-      color: var(--orange);
-      background: rgba(245, 106, 0, 0.08);
-    }
+    /* ── SKILLS — Mission Control styles are near the end of this stylesheet ── */
 
     /* ── IMPROVED RESPONSIVENESS ── */
     @media (max-width: 1024px) {
@@ -3889,26 +3275,6 @@
        Active Nav Highlight, Badge variants, Progress bar fixes, Legacy hide
   ════════════════════════════════════════════════════════════════════ -->
   <style>
-    /* ── Hide legacy project showcase (kept for reference, not rendered) ── */
-    .legacy-showcase {
-      display: none !important;
-      height: 0 !important;
-      overflow: hidden !important;
-      pointer-events: none !important;
-      visibility: hidden !important;
-    }
-
-    /* Override the old 700vh section height so it doesn't take up space */
-    #projects {
-      height: auto !important;
-      padding: 5rem 3rem !important;
-    }
-    @media (max-width: 768px) {
-      #projects {
-        padding: 3rem 1.2rem !important;
-      }
-    }
-
     /* ═══════════════════════════════════════
        BADGE VARIANTS (were referenced but undefined)
     ═══════════════════════════════════════ */
@@ -4018,325 +3384,6 @@
       color: var(--mid);
       font-weight: 700;
       line-height: 1.4;
-    }
-
-    /* ═══════════════════════════════════════
-       PROJECTS — FILTER TABS
-    ═══════════════════════════════════════ */
-    .projects-header-new {
-      max-width: 1400px;
-      margin: 0 auto 2rem;
-      position: relative;
-    }
-    .filter-tabs-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .5rem;
-      margin: 2rem 0 3rem;
-      max-width: 1400px;
-      margin-left: auto;
-      margin-right: auto;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1rem;
-    }
-    .filter-tab {
-      font-family: var(--mono);
-      font-size: .68rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      font-weight: 800;
-      color: var(--mid);
-      background: transparent;
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      padding: .55rem 1.2rem;
-      cursor: pointer;
-      transition: color .3s cubic-bezier(.16, 1, .3, 1),
-                  border-color .3s cubic-bezier(.16, 1, .3, 1),
-                  background .3s cubic-bezier(.16, 1, .3, 1),
-                  transform .3s cubic-bezier(.16, 1, .3, 1),
-                  box-shadow .3s cubic-bezier(.16, 1, .3, 1);
-      display: inline-flex;
-      align-items: center;
-      gap: .55rem;
-    }
-    .filter-tab:hover {
-      color: var(--orange);
-      border-color: var(--orange);
-      transform: translateY(-2px);
-    }
-    .filter-tab.active {
-      background: var(--orange);
-      color: #fff;
-      border-color: var(--orange);
-      box-shadow: 3px 3px 0 var(--dark);
-    }
-    .ft-count {
-      font-size: .55rem;
-      opacity: .7;
-      background: rgba(255, 255, 255, 0.15);
-      padding: .1rem .4rem;
-      border-radius: 2px;
-      letter-spacing: 1px;
-    }
-    .filter-tab.active .ft-count {
-      background: rgba(0, 0, 0, 0.2);
-    }
-
-    /* ═══════════════════════════════════════
-       PROJECTS — GRID + CARDS
-    ═══════════════════════════════════════ */
-    .proj-featured-row,
-    .proj-grid-new {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      max-width: 1400px;
-      margin: 0 auto 3rem;
-    }
-    .proj-featured-row {
-      margin-bottom: 2.5rem;
-    }
-    @media (max-width: 1000px) {
-      .proj-featured-row,
-      .proj-grid-new {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-    @media (max-width: 640px) {
-      .proj-featured-row,
-      .proj-grid-new {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .proj-card-new {
-      position: relative;
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      transition: transform .5s cubic-bezier(.16, 1, .3, 1),
-                  border-color .4s ease,
-                  box-shadow .5s ease;
-      opacity: 0;
-      transform: translateY(30px);
-      contain: layout paint;
-      will-change: transform, opacity;
-    }
-    .proj-card-new.in {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .proj-card-new:hover {
-      transform: translateY(-6px);
-      border-color: var(--orange);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15), 0 0 0 1px var(--orange);
-    }
-    .proj-card-new::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1px;
-      background: linear-gradient(135deg, transparent 40%, rgba(245, 106, 0, 0.4) 100%);
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: 0;
-      transition: opacity .4s;
-      pointer-events: none;
-    }
-    .proj-card-new:hover::before {
-      opacity: 1;
-    }
-
-    /* Featured cards get a taller cover */
-    .proj-card-new.proj-featured .pcv-cover {
-      height: 240px;
-    }
-    .proj-card-new .pcv-cover {
-      position: relative;
-      height: 180px;
-      overflow: hidden;
-      border-bottom: 1px solid var(--border);
-      background:
-        radial-gradient(ellipse at 30% 30%, rgba(245, 106, 0, 0.15), transparent 60%),
-        radial-gradient(ellipse at 70% 80%, rgba(23, 147, 209, 0.12), transparent 60%),
-        linear-gradient(135deg, var(--bg3), var(--bg2));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .pcv-ghost {
-      font-family: var(--head);
-      font-size: clamp(4rem, 8vw, 7rem);
-      font-weight: 800;
-      letter-spacing: -5px;
-      color: transparent;
-      -webkit-text-stroke: 1.5px rgba(245, 106, 0, 0.35);
-      user-select: none;
-      transition: transform .6s cubic-bezier(.16, 1, .3, 1), -webkit-text-stroke .4s;
-      line-height: 1;
-    }
-    .proj-card-new:hover .pcv-ghost {
-      transform: scale(1.08);
-      -webkit-text-stroke: 1.5px rgba(245, 106, 0, 0.6);
-    }
-    .pcv-cover::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0, 0, 0, 0.03) 3px, rgba(0, 0, 0, 0.03) 4px);
-      pointer-events: none;
-    }
-    .pcv-iframe-wrap {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      opacity: 0;
-      transition: opacity .5s ease .15s;
-      pointer-events: none;
-      overflow: hidden;
-      background: var(--bg);
-    }
-    .pcv-iframe-wrap.loaded {
-      opacity: 1;
-    }
-    .pcv-iframe-wrap iframe {
-      width: 1280px;
-      height: 800px;
-      border: 0;
-      pointer-events: none;
-      transform: scale(0.32);
-      transform-origin: top left;
-      position: absolute;
-      top: 0;
-      left: 0;
-    }
-    .pcv-badge {
-      position: absolute;
-      top: .9rem;
-      left: .9rem;
-      z-index: 3;
-      font-size: .55rem;
-      letter-spacing: 1.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: .3rem .7rem;
-      border-radius: 3px;
-    }
-    .pcv-cat {
-      position: absolute;
-      top: .9rem;
-      right: .9rem;
-      z-index: 3;
-      font-size: .55rem;
-      letter-spacing: 1.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--mid);
-      background: var(--bg);
-      padding: .3rem .7rem;
-      border-radius: 3px;
-      border: 1px solid var(--border);
-    }
-
-    .pcv-body {
-      padding: 1.4rem 1.5rem 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: .8rem;
-      flex: 1;
-    }
-    .pcv-title {
-      font-family: var(--head);
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      color: var(--dark);
-      line-height: 1.1;
-      margin: 0;
-      transition: color .3s;
-    }
-    .proj-card-new:hover .pcv-title {
-      color: var(--orange);
-    }
-    .pcv-desc {
-      font-size: .78rem;
-      line-height: 1.7;
-      color: var(--mid);
-      margin: 0;
-    }
-    .pcv-tech {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .35rem;
-      margin-top: auto;
-      padding-top: .8rem;
-      border-top: 1px dashed var(--border);
-    }
-    .pcv-tech .chip {
-      font-size: .52rem;
-      padding: .25rem .55rem;
-    }
-    .pcv-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: .8rem;
-      padding-top: .8rem;
-      border-top: 1px solid var(--border);
-    }
-    .pcv-link {
-      font-size: .65rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      font-weight: 800;
-      color: var(--orange);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: .4rem;
-      transition: all .3s;
-      padding: .35rem .8rem;
-      border: 1px solid var(--orange);
-      border-radius: 3px;
-      background: transparent;
-    }
-    .pcv-link:hover {
-      background: var(--orange);
-      color: #fff;
-      transform: translateX(3px);
-    }
-    .pcv-link.disabled {
-      color: var(--mid);
-      border-color: var(--border);
-      cursor: not-allowed;
-      pointer-events: none;
-      opacity: .65;
-      font-size: .6rem;
-      letter-spacing: 1.5px;
-    }
-    .pcv-open {
-      font-size: .65rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      font-weight: 700;
-      color: var(--mid);
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      transition: color .3s;
-      padding: .35rem .3rem;
-      font-family: var(--mono);
-    }
-    .pcv-open:hover {
-      color: var(--orange);
     }
 
     /* ═══════════════════════════════════════
@@ -4643,6 +3690,624 @@
     .proj-featured-row[style*="display: none"] + .proj-grid-new {
       margin-top: 0;
     }
+    /* ═══════════════════════════════════════════════════════════
+       PROJECTS SHOWCASE — Works Wheel (desktop) + swipe carousel (mobile)
+       Ported from the React WorksWheel geometry; rendered by JS
+       from the single PROJECTS array (see initProjectsShowcase).
+       ═══════════════════════════════════════════════════════════ */
+    #projects {
+      position: relative;
+      padding: clamp(3.5rem, 8vw, 6rem) clamp(1.2rem, 5vw, 3rem);
+      scroll-margin-top: 70px;
+      overflow: hidden;
+    }
+    .projects-header-new { max-width: 1400px; margin: 0 auto; position: relative; z-index: 3; }
+    .ww-hint-top {
+      font-size: .68rem; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--mid); margin-top: .4rem;
+    }
+    .ww-hint-top b { color: var(--orange); font-weight: 800; }
+
+    /* ── Desktop wheel ── */
+    .ww-wrap {
+      position: relative; max-width: 1440px; margin: 2.25rem auto 0;
+      height: min(84vh, 760px); min-height: 560px;
+    }
+    .ww-stage {
+      position: absolute; inset: 0; outline: none; cursor: grab;
+      touch-action: pan-x; user-select: none; -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ww-stage.dragging { cursor: grabbing; }
+    .ww-stage:focus-visible { outline: 2px solid var(--orange); outline-offset: -6px; }
+    .ww-ring-deco {
+      position: absolute; top: 50%; left: 50%;
+      width: min(64vh, 580px); height: min(64vh, 580px);
+      transform: translate(-50%, -50%);
+      border: 1.5px dashed rgba(255, 106, 0, .38); border-radius: 50%;
+      pointer-events: none;
+      animation: wwSpin 70s linear infinite;
+    }
+    @keyframes wwSpin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+    .ww-wheel {
+      position: absolute; top: 50%; left: 50%;
+      transform-style: preserve-3d; will-change: transform;
+    }
+    .ww-card {
+      position: absolute; cursor: pointer;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      will-change: transform, opacity;
+    }
+    .ww-face {
+      display: block; position: relative; width: 100%; height: 100%;
+      border-radius: 14px; overflow: hidden; background: var(--bg2);
+      box-shadow: 0 24px 60px -18px rgba(26, 18, 9, .38), 0 0 0 1px var(--border);
+      transition: box-shadow .35s ease;
+    }
+    .ww-card:hover .ww-face {
+      box-shadow: 0 30px 70px -18px rgba(255, 106, 0, .45), 0 0 0 2px var(--orange);
+    }
+    .ww-cover {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ww-cover::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,.05) 3px, rgba(0,0,0,.05) 4px);
+    }
+    .ww-ghost {
+      font-family: var(--head); font-weight: 800; line-height: 1; user-select: none;
+      font-size: clamp(3.5rem, 9vw, 7.5rem); letter-spacing: -4px;
+      color: rgba(255, 255, 255, .94); text-shadow: 0 12px 44px rgba(0, 0, 0, .28);
+    }
+    .ww-badge, .ww-cat {
+      position: absolute; top: 14px; z-index: 3;
+      font-size: .58rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+      padding: .34rem .7rem; border-radius: 999px; white-space: nowrap;
+    }
+    .ww-badge { left: 14px; background: rgba(10, 6, 2, .42); color: #fff; border: 1px solid rgba(255,255,255,.4); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .ww-cat { right: 14px; background: rgba(255,255,255,.88); color: var(--dark); }
+    .ww-view {
+      position: absolute; right: 14px; bottom: 14px; z-index: 3;
+      display: inline-flex; align-items: center; gap: .35rem;
+      background: rgba(255,255,255,.92); color: var(--dark);
+      font-size: .7rem; font-weight: 800; letter-spacing: .5px;
+      padding: .42rem .85rem; border-radius: 999px;
+      opacity: 0; transform: translateY(6px);
+      transition: opacity .3s ease, transform .3s cubic-bezier(.16,1,.3,1);
+      pointer-events: none;
+    }
+    .ww-card:hover .ww-view { opacity: 1; transform: translateY(0); }
+    .ww-center-label {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      text-align: center; pointer-events: none;
+      font-family: var(--head); font-weight: 800; letter-spacing: -2px; line-height: .95;
+      color: var(--dark); padding: 0 24%;
+    }
+    .ww-front-info {
+      position: absolute; left: 5%; top: 50%; transform: translateY(-50%);
+      max-width: 22%; z-index: 6; opacity: 0; pointer-events: none;
+    }
+    .ww-front-title {
+      font-family: var(--head); font-weight: 800; letter-spacing: -1.5px; line-height: 1;
+      color: var(--dark); margin: 0;
+    }
+    .ww-front-meta {
+      margin: .7rem 0 0; font-size: .72rem; line-height: 1.7; color: var(--mid);
+    }
+    .ww-front-meta b { color: var(--orange); }
+    .ww-front-btn {
+      pointer-events: auto; margin-top: 1.1rem;
+      font-family: var(--mono); font-size: .68rem; font-weight: 800; letter-spacing: 2px;
+      text-transform: uppercase; color: #fff; background: var(--orange);
+      border: 1px solid var(--orange); border-radius: 4px;
+      padding: .65rem 1.3rem; min-height: 44px; cursor: pointer;
+      box-shadow: 4px 4px 0 var(--dark);
+      transition: transform .3s, box-shadow .3s, background .3s;
+    }
+    .ww-front-btn:hover { background: var(--dark); transform: translate(-1px,-1px); box-shadow: 5px 5px 0 var(--orange); }
+    .ww-pop { animation: wwPop .5s cubic-bezier(.16,1,.3,1); }
+    @keyframes wwPop {
+      from { opacity: .25; transform: translateY(10px); filter: blur(3px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+    .ww-index {
+      position: absolute; top: 5%; right: 2%; z-index: 6;
+      list-style: none; margin: 0; padding: 0; text-align: right;
+      display: flex; flex-direction: column; gap: .35rem;
+    }
+    .ww-index button {
+      background: none; border: 0; padding: 2px 4px; min-height: 28px;
+      font-family: var(--mono); font-size: inherit; color: var(--mid); cursor: pointer;
+      transition: color .3s, transform .3s; outline: none; text-align: right;
+    }
+    .ww-index button:hover { color: var(--orange); }
+    .ww-index button.on { color: var(--orange); font-weight: 800; transform: translateX(-5px); }
+    .ww-hint {
+      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+      font-size: .62rem; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--mid); white-space: nowrap; pointer-events: none;
+    }
+    @media (max-width: 1150px) {
+      .ww-front-info { max-width: 19%; left: 3%; }
+      .ww-hint { display: none; }
+    }
+
+    /* ── Mobile carousel ── */
+    .ww-mobile { display: none; max-width: 560px; margin: 1.25rem auto 0; position: relative; z-index: 2; }
+    .ww-track {
+      display: flex; gap: 1rem; overflow-x: auto;
+      scroll-snap-type: x proximity; scroll-padding: 0 1rem;
+      touch-action: pan-x pan-y; overscroll-behavior-x: contain;
+      padding: .6rem 1rem 1.3rem;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .ww-track::-webkit-scrollbar { display: none; }
+    .ww-m-card {
+      flex: 0 0 min(84vw, 360px); scroll-snap-align: center; touch-action: pan-x pan-y;
+      background: var(--bg2); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column; cursor: pointer;
+      opacity: .5; transform: scale(.95);
+      transition: opacity .35s ease, transform .35s cubic-bezier(.16,1,.3,1), border-color .35s ease;
+    }
+    .ww-m-card.is-active { opacity: 1; transform: scale(1); border-color: var(--orange); box-shadow: 0 22px 50px -18px rgba(255,106,0,.4); }
+    .ww-m-cover { position: relative; height: 190px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .ww-m-body { padding: 1.15rem 1.25rem 1.3rem; display: flex; flex-direction: column; gap: .65rem; flex: 1; }
+    .ww-m-title { font-family: var(--head); font-size: 1.3rem; font-weight: 800; letter-spacing: -.5px; line-height: 1.1; margin: 0; color: var(--dark); }
+    .ww-m-desc { font-size: .8rem; line-height: 1.65; color: var(--mid); margin: 0; }
+    .ww-m-tech { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .ww-m-actions {
+      display: flex; align-items: center; justify-content: space-between; gap: .8rem;
+      margin-top: auto; padding-top: .9rem; border-top: 1px dashed var(--border);
+    }
+    .ww-m-live {
+      font-size: .65rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--orange); text-decoration: none; display: inline-flex; align-items: center; gap: .4rem;
+      padding: .5rem .9rem; min-height: 44px; border: 1px solid var(--orange); border-radius: 4px;
+      transition: background .3s, color .3s;
+    }
+    .ww-m-live:active, .ww-m-live:hover { background: var(--orange); color: #fff; }
+    .ww-m-live.disabled { color: var(--mid); border-color: var(--border); pointer-events: none; }
+    .ww-m-open {
+      background: none; border: 0; cursor: pointer; min-height: 44px; padding: .5rem .2rem;
+      font-family: var(--mono); font-size: .65rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--mid); transition: color .3s;
+    }
+    .ww-m-open:hover { color: var(--orange); }
+    .ww-m-controls { display: flex; align-items: center; justify-content: space-between; max-width: 380px; margin: 0 auto; padding: 0 .5rem; }
+    .ww-m-nav {
+      width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+      border: 1px solid var(--border); background: var(--bg2); color: var(--orange);
+      font-size: 1.15rem; cursor: pointer; display: grid; place-items: center;
+      transition: background .3s, color .3s, transform .2s;
+    }
+    .ww-m-nav:active { transform: scale(.92); background: var(--orange); color: #fff; }
+    .ww-dots { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; }
+    .ww-dot {
+      width: 24px; height: 24px; border-radius: 99px; border: 0; padding: 0;
+      background: transparent; cursor: pointer; display: grid; place-items: center; position: relative;
+    }
+    .ww-dot::after {
+      content: ''; width: 8px; height: 8px; border-radius: 99px; background: var(--border);
+      transition: width .35s cubic-bezier(.16,1,.3,1), background .3s;
+    }
+    .ww-dot.on::after { width: 26px; background: var(--orange); }
+    .ww-counter { text-align: center; font-size: .68rem; font-weight: 800; letter-spacing: 3px; color: var(--mid); margin-top: .35rem; }
+    .ww-progress {
+      height: 3px; max-width: 380px; margin: .65rem auto 0;
+      background: var(--border); border-radius: 99px; overflow: hidden;
+    }
+    .ww-progress span {
+      display: block; height: 100%; transform-origin: 0 50%; transform: scaleX(0);
+      background: linear-gradient(90deg, var(--orange), var(--orange2));
+    }
+    @media (max-width: 899px) {
+      .ww-wrap { display: none; }
+      .ww-mobile { display: block; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ww-ring-deco { animation: none; }
+      .ww-m-card { transition: none; opacity: 1; transform: none; }
+      .ww-pop { animation: none; }
+    }
+
+    /* ── Modal: better mobile behaviour ── */
+    @media (max-width: 800px) {
+      .proj-modal-overlay { padding: .75rem; }
+      .proj-modal-content { max-height: 94dvh; }
+      .pm-body { overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+      .pm-info { overflow-y: visible; }
+      .pm-close { width: 44px; height: 44px; }
+    }
+
+    /* Modal ghost initials must read on the bright gradient cover */
+    .pm-ghost {
+      color: rgba(255, 255, 255, .92);
+      -webkit-text-stroke: 0;
+      text-shadow: 0 12px 44px rgba(0, 0, 0, .28);
+    }
+    @media (max-width: 899px) {
+      .ww-hint-top { display: none; }
+    }
+
+    /* ── Responsive bug fixes across the site ── */
+    /* Nav dead-zone (601–1100px): burger + full-screen panel must show ≤1024px */
+    @media (max-width: 1024px) {
+      .nav-bar { padding: 1.1rem 1.6rem; }
+      .nav-bar.scrolled { padding: .8rem 1.6rem; }
+      .burger-menu { display: flex; }
+      .nav-links {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100dvh;
+        background: var(--bg); flex-direction: column; align-items: center; justify-content: center;
+        gap: 1.8rem; z-index: 999; opacity: 0; pointer-events: none;
+        transition: opacity .4s cubic-bezier(.16,1,.3,1);
+      }
+      .nav-links.active { display: flex; opacity: 1; pointer-events: all; }
+      .nav-links a { font-size: 1.05rem; padding: .5rem 1rem; }
+    }
+    /* Fixed-width elements must shrink on small phones */
+    .photo-frame { width: min(280px, 80vw); height: auto; aspect-ratio: 7 / 9; }
+    .system-monitor { width: min(320px, 88vw); }
+    /* Heavy fixed decorations: off on mobile (battery + perf) */
+    @media (max-width: 768px) {
+      .scan, .bg-orb, .bg-dots { display: none; }
+      body::before { opacity: .25; }
+      .marquee-wrap { transform: none; margin: 2.5rem 0; }
+      .s-num { font-size: 4.2rem; top: 1rem; right: .4rem; }
+      .hero-name { letter-spacing: -3px; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       SKILLS — Mission Control (unique redesign)
+       Left rail of category modules + right panel with animated
+       proficiency bars. Works with touch (no hover dependency).
+       ═══════════════════════════════════════════════════════════ */
+    #skills {
+      position: relative;
+      padding: clamp(4rem, 8vw, 6rem) clamp(1.2rem, 5vw, 3rem);
+      scroll-margin-top: 70px;
+    }
+    .mc-wrap { max-width: 1280px; margin: 0 auto; }
+    .mc-head { position: relative; padding-bottom: 2.2rem; }
+    .mc-head h2 {
+      font-family: var(--head); font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 800; line-height: .95; letter-spacing: -2px;
+      color: var(--dark); margin: 0 0 1.1rem;
+    }
+    .mc-head h2 span { color: var(--orange); font-style: italic; display: inline-block; transform: skewX(-8deg); }
+    .noise-dots {
+      position: absolute; top: 0; right: 0; width: 55%; height: 100%;
+      background-image: radial-gradient(circle, rgba(255,106,0,.5) 1px, transparent 1px);
+      background-size: 22px 22px; opacity: .14; pointer-events: none;
+      -webkit-mask-image: radial-gradient(ellipse at 80% 30%, black 20%, transparent 75%);
+      mask-image: radial-gradient(ellipse at 80% 30%, black 20%, transparent 75%);
+    }
+    .mc-status {
+      display: inline-flex; align-items: center; gap: .55rem;
+      font-size: .66rem; font-weight: 700; letter-spacing: 2px; color: var(--mid);
+      border: 1px solid var(--border); background: var(--bg2);
+      border-radius: 999px; padding: .5rem 1rem; margin: 0;
+    }
+    .mc-status b { color: var(--orange); }
+    .mc-status-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #35d461;
+      box-shadow: 0 0 10px #35d461; animation: navDot 2s ease-in-out infinite;
+    }
+    .mc-grid {
+      display: grid; grid-template-columns: 300px 1fr; gap: 1.4rem; align-items: start;
+    }
+    /* Rail */
+    .mc-rail { display: flex; flex-direction: column; gap: .7rem; position: sticky; top: 96px; }
+    .mc-railbtn {
+      position: relative; text-align: left; width: 100%;
+      background: var(--bg2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1rem 1.1rem 1rem 1.45rem; min-height: 72px; cursor: pointer;
+      color: var(--dark); font-family: var(--mono);
+      transition: transform .35s cubic-bezier(.16,1,.3,1), border-color .3s, background .3s, box-shadow .35s;
+      overflow: hidden;
+    }
+    .mc-railbtn::before {
+      content: ''; position: absolute; left: 0; top: 0; width: 4px; height: 100%;
+      background: linear-gradient(to bottom, var(--orange2), var(--orange));
+      transform: scaleY(0); transform-origin: top;
+      transition: transform .45s cubic-bezier(.16,1,.3,1);
+    }
+    .mc-railbtn:hover { border-color: var(--orange2); transform: translateX(4px); }
+    .mc-railbtn:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+    .mc-railbtn.on {
+      border-color: var(--orange); transform: translateX(6px);
+      background: linear-gradient(120deg, var(--orange4), var(--bg2) 70%);
+      box-shadow: 0 14px 34px -14px rgba(255,106,0,.45), 4px 4px 0 var(--dark);
+    }
+    .mc-railbtn.on::before { transform: scaleY(1); }
+    .mc-r-code { font-size: .62rem; font-weight: 800; letter-spacing: 2px; color: var(--orange); display: block; }
+    .mc-r-name { font-family: var(--head); font-weight: 800; font-size: 1.02rem; letter-spacing: -.3px; display: block; margin-top: .28rem; }
+    .mc-r-meta { display: flex; justify-content: space-between; font-size: .6rem; letter-spacing: 1.5px; color: var(--mid); margin-top: .6rem; }
+    .mc-r-bar { display: block; height: 3px; background: var(--border); border-radius: 99px; margin-top: .5rem; overflow: hidden; }
+    .mc-r-bar span { display: block; height: 100%; width: var(--w, 0%); background: linear-gradient(90deg, var(--orange), var(--orange2)); border-radius: 99px; }
+    /* Panel */
+    .mc-panel {
+      position: relative; background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 14px; padding: clamp(1.4rem, 3vw, 2.4rem);
+      overflow: hidden; min-height: 430px; outline: none;
+      box-shadow: 0 30px 70px -30px rgba(26,18,9,.25);
+      transition: border-color .3s;
+    }
+    .mc-panel:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+    .mc-ghost {
+      position: absolute; right: 1.1rem; top: .7rem; z-index: 0;
+      font-family: var(--mono); font-weight: 700; letter-spacing: -1px;
+      font-size: clamp(1.9rem, 5vw, 3.6rem); color: transparent;
+      -webkit-text-stroke: 1px rgba(255,106,0,.22);
+      pointer-events: none; user-select: none; white-space: nowrap;
+      transition: opacity .25s ease, transform .35s ease;
+    }
+    .mc-panel.switching .mc-ghost { opacity: 0; transform: translateY(6px); }
+    .mc-panel-head {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+      position: relative; z-index: 1; margin-bottom: 1.1rem;
+    }
+    .mc-icon {
+      width: 46px; height: 46px; flex-shrink: 0; border-radius: 10px;
+      display: grid; place-items: center; font-size: 1.15rem; color: #fff;
+      background: linear-gradient(135deg, var(--orange2), var(--orange));
+      box-shadow: 3px 3px 0 var(--dark);
+    }
+    .mc-head-text { flex: 1; min-width: 0; }
+    .mc-code { font-size: .64rem; font-weight: 800; letter-spacing: 2.5px; color: var(--orange); margin: 0 0 .3rem; }
+    .mc-title { font-family: var(--head); font-size: clamp(1.45rem, 3vw, 2.1rem); font-weight: 800; letter-spacing: -1px; line-height: 1.05; margin: 0; color: var(--dark); }
+    .mc-count { font-size: .62rem; font-weight: 700; letter-spacing: 2px; color: var(--mid); white-space: nowrap; padding-top: .4rem; }
+    .mc-rows { position: relative; z-index: 1; display: flex; flex-direction: column; transition: opacity .18s ease, transform .18s ease; }
+    .mc-panel.switching .mc-rows { opacity: 0; transform: translateY(8px); }
+    .mc-row {
+      display: grid; grid-template-columns: 2.3rem 1fr 132px auto; align-items: center;
+      gap: 1rem; padding: .74rem .45rem; border-bottom: 1px solid var(--border);
+      border-radius: 6px; transition: background .3s, transform .3s;
+    }
+    .mc-row:last-child { border-bottom: none; }
+    .mc-row:hover { background: rgba(255,106,0,.07); transform: translateX(4px); }
+    .mc-idx { font-size: .66rem; font-weight: 700; letter-spacing: 1px; color: var(--mid); }
+    .mc-name { font-size: .92rem; font-weight: 700; color: var(--dark); min-width: 0; }
+    .mc-bar { display: block; height: 5px; background: var(--border); border-radius: 99px; overflow: hidden; }
+    .mc-bar span {
+      display: block; height: 100%; width: 0; border-radius: 99px;
+      background: linear-gradient(90deg, var(--orange), var(--orange2));
+      box-shadow: 0 0 10px rgba(255,106,0,.5);
+      transition: width .9s cubic-bezier(.16,1,.3,1);
+    }
+    .mc-row.fill .mc-bar span { width: var(--w); }
+    .mc-level {
+      font-size: .58rem; font-weight: 800; letter-spacing: 1px; white-space: nowrap;
+      padding: .32rem .62rem; border-radius: 4px; border: 1px solid var(--border);
+      color: var(--mid); background: var(--bg);
+    }
+    .mc-level.lv-expert { background: var(--orange); color: #fff; border-color: var(--orange); }
+    .mc-level.lv-advanced { color: var(--orange); border-color: var(--orange3); }
+    .mc-wrap .exploring-strip { max-width: none; margin: 1.4rem 0 0; }
+    @media (max-width: 900px) {
+      .mc-grid { grid-template-columns: 1fr; }
+      .mc-rail {
+        flex-direction: row; overflow-x: auto; position: static;
+        padding-bottom: .5rem; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      }
+      .mc-rail::-webkit-scrollbar { display: none; }
+      .mc-railbtn { flex: 0 0 auto; width: auto; min-width: 172px; min-height: 64px; }
+      .mc-railbtn:hover, .mc-railbtn.on { transform: none; }
+      .mc-panel { min-height: 0; }
+    }
+    @media (max-width: 560px) {
+      .mc-row {
+        grid-template-columns: 1.5rem 1fr auto; row-gap: .5rem; gap: .7rem; padding: .8rem .3rem;
+        grid-template-areas: "idx name level" "idx bar bar";
+      }
+      .mc-idx { grid-area: idx; }
+      .mc-name { grid-area: name; }
+      .mc-level { grid-area: level; }
+      .mc-bar { grid-area: bar; }
+      .mc-panel-head { flex-wrap: wrap; }
+      .mc-count { width: 100%; padding-top: 0; }
+      .mc-status { font-size: .58rem; letter-spacing: 1.2px; }
+    }
+    @media (max-width: 900px) {
+      .mc-r-name { white-space: nowrap; font-size: .95rem; }
+      .mc-r-code { white-space: nowrap; }
+      .mc-railbtn { min-width: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mc-bar span, .mc-rows, .mc-ghost, .mc-railbtn, .mc-railbtn::before, .mc-row { transition: none !important; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       HERO — Phone-first redesign (≤900px)
+       Warm ivory wash + orange gradient name + dark terminal
+       card + full-width CTAs. Desktop hero stays untouched.
+       ═══════════════════════════════════════════════════════════ */
+    .hero-chips { display: none; }
+    @media (max-width: 900px) {
+      #hero {
+        min-height: 0;
+        padding: 0 1.15rem;
+        background:
+          radial-gradient(560px 380px at 88% -2%, rgba(255, 138, 42, .20), transparent 62%),
+          radial-gradient(520px 460px at -10% 84%, rgba(255, 183, 107, .16), transparent 62%);
+      }
+      #ish-three-bg { opacity: .30; }
+      .nav-hire { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; min-height: 40px; }
+      .nav-logo { font-size: 1rem; }
+      .hero-left { padding: 2.2rem 0 1.8rem; }
+      .hero-eyebrow { gap: .55rem; margin-bottom: 1.4rem; flex-wrap: wrap; }
+      .eyebrow-tag { white-space: nowrap; letter-spacing: 2px; }
+      .eyebrow-line { max-width: 34px; }
+      .eyebrow-loc { letter-spacing: 1.5px; white-space: nowrap; font-size: .58rem; }
+      .hero-name {
+        font-size: clamp(3.6rem, 17.5vw, 5.4rem);
+        letter-spacing: -4px; line-height: .92; margin-bottom: 1.3rem;
+      }
+      .hero-name::after {
+        content: ''; display: block; width: 64px; height: 6px; border-radius: 99px;
+        margin-top: 1rem;
+        background: linear-gradient(90deg, var(--orange), var(--orange2));
+        box-shadow: 0 4px 14px rgba(255, 106, 0, .45);
+      }
+      .name-line:nth-child(2) span {
+        background: linear-gradient(92deg, var(--orange) 10%, var(--orange2) 92%);
+        -webkit-background-clip: text; background-clip: text;
+        color: transparent; -webkit-text-fill-color: transparent;
+      }
+      .hero-terminal {
+        width: 100%; flex-wrap: wrap; row-gap: .3rem;
+        padding: .85rem 1rem; border-radius: 8px;
+        box-shadow: 5px 5px 0 var(--orange3);
+      }
+      .term-prompt { font-size: .8rem; }
+      .term-path { font-size: .78rem; }
+      .term-text { font-size: .84rem; flex-basis: 100%; min-height: 1.35em; }
+      #typed-role { font-size: .86rem; }
+      .hero-desc { font-size: .92rem; line-height: 1.78; margin-bottom: 1.15rem; max-width: none; }
+      .hero-chips { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 1.5rem; }
+      .hero-chips .chip {
+        background: var(--bg2); border: 1px solid var(--border);
+        color: var(--orange); font-weight: 700; font-size: .62rem;
+        padding: .38rem .75rem; border-radius: 999px;
+      }
+      .hero-ctas { flex-direction: column; align-items: stretch; gap: .8rem; }
+      .btn-primary, .btn-outline { width: 100%; justify-content: center; min-height: 52px; padding: .95rem 1.4rem; }
+      .btn-primary {
+        background: linear-gradient(92deg, var(--orange), var(--orange2));
+        box-shadow: 5px 5px 0 var(--dark);
+      }
+      .hero-socials { margin-top: 1.3rem; gap: .55rem; }
+      .soc-btn { width: 46px; height: 46px; }
+      .hero-right {
+        flex-direction: column; align-items: center;
+        padding: 2rem 0 1.2rem; gap: 1.7rem;
+      }
+      .photo-frame { width: min(248px, 72vw); }
+      .system-monitor { width: min(344px, 94vw); }
+      .monitor-body { padding: 1.15rem; }
+      .hero-bottom { padding: 1.3rem 0 1.6rem; }
+    }
+    @media (max-width: 380px) {
+      .eyebrow-loc, .eyebrow-line { display: none; }
+      .hero-name { letter-spacing: -3px; }
+      .term-prompt { font-size: .72rem; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       TECH STACK — Interactive Lego builder (terminal frame)
+       Vanilla port of the React LegoOnboarding component:
+       studs, arc-jump equip animation (WAAPI), tower packing,
+       mouse-follow face glow, landing impact bounce.
+       ═══════════════════════════════════════════════════════════ */
+    .lego-term {
+      border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+      background: var(--bg2); margin-bottom: 2.2rem;
+      box-shadow: 0 30px 70px -30px rgba(26, 18, 9, .28);
+    }
+    .lego-titlebar {
+      display: flex; align-items: center; gap: .8rem;
+      background: #17100a; color: #ffd9ad;
+      padding: .65rem 1rem; font-family: var(--mono);
+      border-bottom: 1px solid rgba(255, 106, 0, .35);
+    }
+    .lt-dots { display: inline-flex; gap: 6px; flex-shrink: 0; }
+    .lt-dot { width: 11px; height: 11px; border-radius: 50%; display: block; }
+    .lt-red { background: #ff5f57; } .lt-yellow { background: #febc2e; } .lt-green { background: #28c840; }
+    .lt-title { font-size: .72rem; letter-spacing: .5px; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lt-xp { font-size: .68rem; font-weight: 800; letter-spacing: 2px; color: #ffb347; background: rgba(255,106,0,.14); border: 1px solid rgba(255,106,0,.4); padding: .3rem .7rem; border-radius: 999px; white-space: nowrap; }
+    .lego-body {
+      display: grid; grid-template-columns: 1fr auto; gap: 2.5rem; align-items: start;
+      padding: clamp(1.3rem, 3vw, 2.2rem);
+      background-image: radial-gradient(circle, rgba(255,106,0,.13) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .lego-hint { font-family: var(--mono); font-size: .78rem; font-weight: 700; letter-spacing: .5px; color: var(--orange); margin: 0 0 1.3rem; }
+    .lego-cursor { display: inline-block; width: 8px; height: 1em; background: var(--orange); margin-left: 3px; vertical-align: -2px; animation: cursorBlink 1s step-end infinite; }
+    .lego-tray { display: flex; flex-wrap: wrap; gap: 1.7rem 1.1rem; align-content: flex-start; min-height: 150px; padding-top: .7rem; }
+    .lego-actions { display: flex; align-items: center; gap: 1.2rem; margin-top: 1.6rem; min-height: 48px; flex-wrap: wrap; }
+    .lego-continue {
+      font-family: var(--mono); font-size: .74rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+      color: #fff; background: #17100a; border: 1px solid #17100a; border-radius: 10px;
+      padding: .8rem 1.6rem; min-height: 48px; cursor: pointer;
+      box-shadow: 4px 4px 0 var(--orange);
+      transition: transform .25s, box-shadow .25s, background .25s;
+    }
+    .lego-continue:hover { background: var(--orange); transform: translateY(-2px); box-shadow: 5px 6px 0 var(--dark); }
+    .lego-continue:focus-visible, .lego-reset:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+    .lego-reset {
+      background: none; border: 0; cursor: pointer; min-height: 44px; padding: .5rem .4rem;
+      font-family: var(--mono); font-size: .66rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--mid); transition: color .3s;
+    }
+    .lego-reset:hover { color: var(--orange); }
+    /* Bricks */
+    .lego-brick-wrap { position: relative; flex-shrink: 0; }
+    .lego-brick {
+      position: relative; display: block; width: 100%; padding: 0; border: 0; background: none;
+      cursor: pointer; text-align: left; border-radius: 8px;
+      transition: transform .18s ease;
+    }
+    .lego-brick:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+    @media (hover: hover) and (pointer: fine) {
+      .lego-brick:hover { transform: translateY(-5px); }
+      .lego-brick:active { transform: scale(.95); }
+    }
+    .lb-top { position: relative; display: block; width: 100%; overflow: visible; }
+    .lb-studs { position: absolute; bottom: 100%; left: 0; width: 100%; display: flex; }
+    .lb-stud { position: relative; flex: 1; display: flex; align-items: flex-end; justify-content: center; }
+    .lb-shadow { position: absolute; bottom: -3px; left: 50%; transform: translateX(-50%); width: 75%; height: 10px; border-radius: 50%; background: var(--shadow); }
+    .lb-wall { position: relative; width: 72%; max-width: 42px; height: 16px; margin-bottom: -1px; border-radius: 50% / 20%; background: var(--wall); overflow: hidden; }
+    .lb-wall::after { content: ''; position: absolute; top: 0; height: 100%; width: 25%; left: 20%; background: linear-gradient(to right, transparent, rgba(255,255,255,.25), transparent); }
+    .lb-cap {
+      position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+      width: 72%; max-width: 42px; height: 16px; border-radius: 50%;
+      background: var(--cap); border-top: 1px solid var(--rim);
+      box-shadow: inset 0 2px 4px rgba(255,255,255,.6), inset 0 -2px 4px rgba(0,0,0,.2), 0 1px 1px rgba(0,0,0,.4);
+      display: grid; place-items: center; overflow: hidden;
+    }
+    .lb-cap span { font-size: 8px; font-weight: 900; letter-spacing: 1px; color: rgba(0,0,0,.18); text-shadow: 0 1px 0 rgba(255,255,255,.6); transform: scaleY(.55) translateY(-1px); user-select: none; }
+    .lb-face { position: relative; display: block; width: 100%; height: 60px; overflow: hidden; border-left: 1px solid rgba(0,0,0,.06); border-right: 1px solid rgba(0,0,0,.06); box-shadow: inset 0 2px 6px rgba(255,255,255,.47); }
+    .lb-glow { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: .6; background: radial-gradient(circle 120px at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.25), transparent); }
+    .lb-inner { position: relative; z-index: 3; display: flex; align-items: center; gap: .7rem; height: 100%; padding: 0 .9rem; }
+    .lb-icon { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; flex-shrink: 0; background: var(--iconbg); color: #fff; font-size: 1.15rem; }
+    .lb-icon svg { display: block; }
+    .lb-icon .lb-mono { font-family: var(--mono); font-weight: 800; font-size: .82rem; letter-spacing: .5px; }
+    .lb-name { font-family: var(--head), sans-serif; font-weight: 800; font-size: 1.02rem; letter-spacing: .2px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.45); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lb-bottom { display: block; width: 100%; box-shadow: inset 0 2px 4px rgba(0,0,0,.15); }
+    .lb-compact .lb-inner { padding: 0 .55rem; gap: .45rem; }
+    .lb-compact .lb-icon { width: 25px; height: 25px; border-radius: 7px; font-size: .85rem; }
+    .lb-compact .lb-name { font-size: .8rem; letter-spacing: 0; }
+    /* Tower + base */
+    .lego-right { display: flex; flex-direction: column; align-items: center; }
+    .lego-tower-scale { transform-origin: bottom center; }
+    .lego-tower { position: relative; width: 390px; }
+    .lego-tower.bounce { animation: legoBounce .4s ease-in-out; }
+    @keyframes legoBounce { 0% { transform: translateY(0); } 40% { transform: translateY(10px); } 70% { transform: translateY(-3px); } 100% { transform: translateY(0); } }
+    .lego-tower-bricks { position: absolute; left: 0; width: 100%; height: 0; bottom: calc(100% - 14px); z-index: 20; }
+    .lego-tower-bricks .lego-brick-wrap { position: absolute; }
+    .lego-base { position: relative; z-index: 10; filter: drop-shadow(0 15px 25px rgba(0,0,0,.22)); }
+    .lbase-inner { display: flex; align-items: center; gap: 1rem; padding: .85rem 1.15rem; height: 100%; }
+    .lbase-icon { width: 42px; height: 42px; border-radius: 11px; background: rgba(0,0,0,.22); box-shadow: inset 0 1px 3px rgba(0,0,0,.3); display: grid; place-items: center; color: #fff; font-size: 1.3rem; flex-shrink: 0; }
+    .lbase-name { font-family: var(--head), sans-serif; font-weight: 800; font-size: 1.08rem; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.4); line-height: 1.1; }
+    .lbase-sub { font-family: var(--mono); font-size: .62rem; font-weight: 800; letter-spacing: 2.5px; color: rgba(255,243,214,.95); margin-top: .35rem; text-transform: uppercase; }
+    .lbase-face { height: 66px; }
+    @media (max-width: 900px) {
+      .lego-body { grid-template-columns: 1fr; gap: 1.2rem; }
+      .lego-right { order: -1; }
+      .lego-tower-scale { transform: scale(.74); }
+      .lego-tray { justify-content: center; }
+      .lego-tray .lego-brick-wrap { width: min(var(--bw), 45vw) !important; }
+      .lego-actions { justify-content: center; }
+      .lego-hint { text-align: center; }
+    }
+    @media (max-width: 380px) {
+      .lego-tower-scale { transform: scale(.64); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lego-brick, .lego-tower.bounce { transition: none !important; animation: none !important; }
+      .lego-cursor { animation: none; }
+    }
+
   </style>
 </head>
 
@@ -4738,7 +4403,7 @@
       </h1>
 
       <div class="hero-terminal">
-        <span class="term-prompt"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ed849e85ad9e8c8b88c39e9d8c8e88">[email&#160;protected]</a></span>
+        <span class="term-prompt"><a href="mailto:ish@safe.space" style="color:inherit;text-decoration:none">ish@safe.space</a></span>
         <span class="term-path">~/portfolio $</span>
         <span class="term-text">whoami — <span id="typed-role"></span></span>
       </div>
@@ -4748,6 +4413,10 @@
         Mastering <span class="hi">Next.js</span>, <span class="hi">React</span>, <span class="hi">Node.js</span>, <span class="hi">MongoDB</span> &amp; <span class="hi">Three.js</span> — from solo freelance to real client deployments.<br />
         Currently exploring the frontiers of <span class="hi">Gen AI</span> &amp; <span class="hi">LLM APIs</span>.
       </p>
+
+      <div class="hero-chips" aria-hidden="true">
+        <span class="chip">Next.js</span><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">MongoDB</span><span class="chip">Three.js</span><span class="chip">Gen AI</span>
+      </div>
 
       <div class="hero-ctas">
         <button class="btn-primary" id="view-cv-btn">
@@ -4775,7 +4444,7 @@
             class="fas fa-briefcase"></i></a>
         <a href="https://www.truelancer.com/freelancer/ishkumar" class="soc-btn" target="_blank" title="Truelancer"><i
             class="fas fa-globe"></i></a>
-        <a href="/cdn-cgi/l/email-protection#1e776d7630756b737f6c306e7b6c6d71707f725e79737f7772307d7173" class="soc-btn" title="Email"><i class="fas fa-envelope"></i></a>
+        <a href="mailto:ish.kumar.personal@gmail.com" class="soc-btn" title="Email"><i class="fas fa-envelope"></i></a>
         <a href="https://www.reddit.com/user/who_anmol/" class="soc-btn" target="_blank" title="Reddit"><i
             class="fab fa-reddit-alien"></i></a>
       </div>
@@ -5143,573 +4812,132 @@
     </div>
   </section>
 
-  <!-- ── PROJECTS ── -->
+  <!-- ── PROJECTS — Works Wheel showcase (desktop) + swipe carousel (mobile) ── -->
   <section id="projects">
-    <!-- ═══════════════════════════════════════════════════════════════
-         legacy showcase (kept)
-         The previous 700vh sticky "page-peel" showcase. It is hidden
-         via `.legacy-showcase { display: none !important }` and its
-         scroll math is disabled by the guard in the JS below. No
-         content, projects, or animation code has been deleted.
-    ════════════════════════════════════════════════════════════════ -->
-    <div class="legacy-showcase" aria-hidden="true">
-      <div class="projects-sticky">
-        <!-- Section Title (legacy) -->
-        <div style="position: absolute; top: 2rem; left: 4rem; z-index: 50;">
-          <div class="s-num">03</div>
-          <p class="s-label rv">03 — Projects Deployed</p>
-          <h2 class="s-title rv rv-1" style="font-size: 1.5rem; margin-top: 0.5rem;">Real things I've <span
-              class="acc">built.</span></h2>
-        </div>
-
-        <!-- Legacy Project Cards (all kept intact) -->
-        <div class="proj-card" id="pc0">
-          <div class="pc-left">
-            <div class="pc-left-bg"><span class="pc-ghost" style="-webkit-text-stroke:1px rgba(138,43,226,.12)">AB</span>
-            </div>
-            <div class="pc-left-glow"
-              style="background:radial-gradient(ellipse at 30% 60%,rgba(138,43,226,.15),transparent 65%)"></div>
-            <span class="pc-badge badge-live">● LIVE BETA</span>
-            <div class="pc-page-num">01</div>
-          </div>
-          <div class="pc-right">
-            <div class="pc-idx">Project 01 / 06</div>
-            <h3 class="pc-name">ArtBid<br>Hub</h3>
-            <p class="pc-desc">A modern online art auction platform where users can explore, bid, and purchase artwork. Features include real-time bidding interface, clean gallery layout, responsive UI, and smooth animations.</p>
-            <div class="pc-tech">
-              <span class="chip">Next.js</span><span class="chip">Real-time Auctions</span><span class="chip">React</span><span class="chip">Vercel</span>
-            </div>
-            <a href="https://artbid-hub-rphs.vercel.app/" target="_blank" class="pc-link">Explore Platform <span class="arr">↗</span></a>
-          </div>
-        </div>
-
-        <div class="proj-card" id="pc1">
-          <div class="pc-left">
-            <div class="pc-left-bg"><span class="pc-ghost" style="-webkit-text-stroke:1px rgba(255,140,42,.12)">GH</span>
-            </div>
-            <div class="pc-left-glow"
-              style="background:radial-gradient(ellipse at 60% 40%,rgba(255,140,42,.15),transparent 65%)"></div>
-            <span class="pc-badge badge-live">● PRODUCTION</span>
-            <div class="pc-page-num">02</div>
-          </div>
-          <div class="pc-right">
-            <div class="pc-idx">Project 02 / 06</div>
-            <h3 class="pc-name">Ghumo<br>Holidays</h3>
-            <p class="pc-desc">A travel and tourism website designed to showcase destinations and tour packages. Includes interactive sections, modern UI design, responsive layouts, and smooth navigation.</p>
-            <div class="pc-tech">
-              <span class="chip">Next.js 14</span><span class="chip">TypeScript</span><span class="chip">Tailwind CSS</span><span class="chip">UX Design</span>
-            </div>
-            <a href="https://ghumoholidays.vercel.app/" target="_blank" class="pc-link">View Live Platform <span class="arr">↗</span></a>
-          </div>
-        </div>
-
-        <div class="proj-card" id="pc2">
-          <div class="pc-left">
-            <div class="pc-left-bg"><span class="pc-ghost" style="-webkit-text-stroke:1px rgba(245,106,0,.15)">IK</span></div>
-            <div class="pc-left-glow"
-              style="background:radial-gradient(ellipse at 40% 40%,rgba(245,106,0,.15),transparent 65%)"></div>
-            <span class="pc-badge badge-live">● LIVE SITE</span>
-            <div class="pc-page-num">03</div>
-          </div>
-          <div class="pc-right">
-            <div class="pc-idx">Project 03 / 06</div>
-            <h3 class="pc-name">IshDev<br>Portfolio</h3>
-            <p class="pc-desc">A personal developer portfolio showcasing projects, skills, and services. Includes modern UI design, animated sections, responsive layout, and optimized performance.</p>
-            <div class="pc-tech">
-              <span class="chip">Three.js</span><span class="chip">Custom Animations</span><span class="chip">Portfolio Architecture</span><span class="chip">UI/UX</span>
-            </div>
-            <a href="https://ishdev.online" target="_blank" class="pc-link">View Live Site <span class="arr">↗</span></a>
-          </div>
-        </div>
-
-        <div class="proj-card" id="pc3">
-          <div class="pc-left">
-            <div class="pc-left-bg"><span class="pc-ghost">SW</span></div>
-            <div class="pc-left-glow"
-              style="background:radial-gradient(ellipse at 40% 40%,rgba(255,102,0,.1),transparent 65%)"></div>
-            <span class="pc-badge badge-live">● LIVE DEMO</span>
-            <div class="pc-page-num">04</div>
-          </div>
-          <div class="pc-right">
-            <div class="pc-idx">Project 04 / 06</div>
-            <h3 class="pc-name">Space<br>Warfare</h3>
-            <p class="pc-desc">Next-gen HTML5 Canvas game engine with 60fps particle systems, advanced collision detection, procedural enemy AI, and immersive zero-gravity physics simulation.</p>
-            <div class="pc-tech">
-              <span class="chip">HTML5 Canvas</span><span class="chip">Game Physics</span><span class="chip">Particle FX</span>
-            </div>
-            <a href="https://spacewarfareish.netlify.app/" target="_blank" class="pc-link">View Live Demo <span class="arr">↗</span></a>
-          </div>
-        </div>
-
-        <div class="proj-card" id="pc4">
-          <div class="pc-left">
-            <div class="pc-left-bg"><span class="pc-ghost" style="-webkit-text-stroke:1px rgba(86,182,194,.12)">SA</span>
-            </div>
-            <div class="pc-left-glow"
-              style="background:radial-gradient(ellipse at 60% 40%,rgba(86,182,194,.15),transparent 65%)"></div>
-            <span class="pc-badge badge-beta">⚠ BETA RELEASE</span>
-            <div class="pc-page-num">05</div>
-          </div>
-          <div class="pc-right">
-            <div class="pc-idx">Project 05 / 06</div>
-            <h3 class="pc-name">SOMI<br>AI</h3>
-            <p class="pc-desc">Neural voice cloning assistant with real-time emotion detection, multi-language support, context-aware conversations, and adaptive learning.</p>
-            <div class="pc-tech">
-              <span class="chip">Neural Networks</span><span class="chip">Voice Synthesis</span><span class="chip">NLP Pipelines</span>
-            </div>
-            <a href="#legacy-somi" class="pc-link" aria-disabled="true" onclick="return false;">View Live Demo <span class="arr">↗</span></a>
-          </div>
-        </div>
-
-        <div class="proj-card" id="pc5">
-          <div class="pc-left">
-            <div class="pc-left-bg"><span class="pc-ghost" style="-webkit-text-stroke:1px rgba(255,215,0,.1)">GH</span>
-            </div>
-            <div class="pc-left-glow"
-              style="background:radial-gradient(ellipse at 30% 60%,rgba(255,215,0,.1),transparent 65%)"></div>
-            <span class="pc-badge badge-alpha">⚙ ALPHA TEST</span>
-            <div class="pc-page-num">06</div>
-          </div>
-          <div class="pc-right">
-            <div class="pc-idx">Project 06 / 06</div>
-            <h3 class="pc-name">Gravity<br>Hack</h3>
-            <p class="pc-desc">Spatial manipulation sandbox focusing on local gravity distortion, time dilation effects, and non-Euclidean geometry exploration. A purely experimental UI playground.</p>
-            <div class="pc-tech">
-              <span class="chip">Three.js</span><span class="chip">WebGPU</span><span class="chip">GLSL Shaders</span>
-            </div>
-            <a href="https://grevitybreakestheloop.netlify.app/" target="_blank" class="pc-link">View Live Demo <span class="arr">↗</span></a>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- legacy showcase (kept) — end -->
-
-    <!-- ═══════════════════════════════════════════════════════════════
-         NEW PROJECT SHOWCASE — filters + grid + modal
-    ════════════════════════════════════════════════════════════════ -->
-
     <div class="projects-header-new">
       <div class="s-num">03</div>
       <p class="s-label rv">03 — Projects Deployed</p>
       <h2 class="s-title rv rv-1">Real things I've <span class="acc">built.</span></h2>
       <div class="s-div"></div>
       <p class="rv rv-2" style="max-width:640px;font-size:.85rem;line-height:1.9;color:var(--mid);margin-top:1rem">
-        Eleven shipped projects across websites, AI tooling, full-stack platforms and browser games. Filter by
-        category, hover a live card for a live preview, or click any card for the full breakdown.
+        Eleven shipped projects across websites, AI tooling, full-stack platforms and browser games.
       </p>
+      <p class="ww-hint-top rv rv-3">Desktop: <b>scroll / drag</b> to spin the wheel &nbsp;·&nbsp; click a card for details &nbsp;·&nbsp; <b>↑ ↓</b> keys work too</p>
     </div>
 
-    <!-- Filter Tabs -->
-    <div class="filter-tabs-wrap rv" role="tablist" aria-label="Filter projects by category">
-      <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All <span class="ft-count">11</span></button>
-      <button class="filter-tab" data-filter="websites" role="tab" aria-selected="false">Websites <span class="ft-count">5</span></button>
-      <button class="filter-tab" data-filter="ai" role="tab" aria-selected="false">AI <span class="ft-count">2</span></button>
-      <button class="filter-tab" data-filter="full-stack" role="tab" aria-selected="false">Full-Stack <span class="ft-count">2</span></button>
-      <button class="filter-tab" data-filter="games" role="tab" aria-selected="false">Games <span class="ft-count">2</span></button>
+    <!-- Desktop: ring → drum wheel (cards injected by JS from PROJECTS array) -->
+    <div class="ww-wrap" id="ww-wrap">
+      <div class="ww-stage" id="ww-stage" tabindex="0" role="listbox" aria-label="Projects — scroll or use arrow keys to browse, click the front card for details">
+        <div class="ww-ring-deco" id="ww-ring-deco" aria-hidden="true"></div>
+        <div class="ww-wheel" id="ww-wheel"></div>
+      </div>
+      <div class="ww-center-label" id="ww-label" aria-hidden="true">Selected<br>Works ’26</div>
+      <div class="ww-front-info" id="ww-front-info">
+        <h3 class="ww-front-title" id="ww-front-title"></h3>
+        <p class="ww-front-meta" id="ww-front-meta"></p>
+        <button class="ww-front-btn" id="ww-front-btn" type="button">See details →</button>
+      </div>
+      <ol class="ww-index" id="ww-index" aria-label="Project index"></ol>
+      <p class="ww-hint">Scroll to spin · Drag · Click front card for details</p>
     </div>
 
-    <!-- Featured row (large cards) -->
-    <div class="proj-featured-row" id="proj-featured-row">
-
-      <!-- Featured 1: ArtBid Hub -->
-      <article class="proj-card-new proj-featured rv" data-category="full-stack" data-project="artbid" tabindex="0" role="button" aria-label="Open ArtBid Hub project details">
-        <div class="pcv-cover" data-url="https://artbid-hub-rphs.vercel.app/">
-          <span class="pcv-ghost">AB</span>
-          <span class="pcv-badge badge-live">● Live</span>
-          <span class="pcv-cat">Full-Stack</span>
-          <div class="pcv-iframe-wrap"></div>
-        </div>
-        <div class="pcv-body">
-          <h3 class="pcv-title">ArtBid Hub</h3>
-          <p class="pcv-desc">Real-time auction platform with JWT auth, AI-generated images, optimistic UI and SEO-first SSR.</p>
-          <div class="pcv-tech">
-            <span class="chip">Next.js</span><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">MongoDB</span><span class="chip">JWT</span><span class="chip">SSR</span>
-          </div>
-          <div class="pcv-actions">
-            <a class="pcv-link" href="https://artbid-hub-rphs.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Live ↗</a>
-            <button class="pcv-open" type="button" aria-label="Open full details">Details →</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- Featured 2: Ghumo Holidays -->
-      <article class="proj-card-new proj-featured rv rv-1" data-category="websites" data-project="ghumo" tabindex="0" role="button" aria-label="Open Ghumo Holidays project details">
-        <div class="pcv-cover" data-url="https://ghumoholidays.in">
-          <span class="pcv-ghost">GH</span>
-          <span class="pcv-badge badge-production">● Production</span>
-          <span class="pcv-cat">Websites</span>
-          <div class="pcv-iframe-wrap"></div>
-        </div>
-        <div class="pcv-body">
-          <h3 class="pcv-title">Ghumo Holidays</h3>
-          <p class="pcv-desc">Travel booking platform — 43 tour packages, cart &amp; WhatsApp checkout, EmailJS confirmation flow.</p>
-          <div class="pcv-tech">
-            <span class="chip">Next.js</span><span class="chip">Node.js</span><span class="chip">WhatsApp API</span><span class="chip">EmailJS</span>
-          </div>
-          <div class="pcv-actions">
-            <a class="pcv-link" href="https://ghumoholidays.in" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Live ↗</a>
-            <button class="pcv-open" type="button" aria-label="Open full details">Details →</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- Featured 3: GrowDigitali -->
-      <article class="proj-card-new proj-featured rv rv-2" data-category="websites" data-project="growdigitali" tabindex="0" role="button" aria-label="Open GrowDigitali project details">
-        <div class="pcv-cover" data-url="https://growdigitali.online">
-          <span class="pcv-ghost">GD</span>
-          <span class="pcv-badge badge-live">● Live</span>
-          <span class="pcv-cat">Websites</span>
-          <div class="pcv-iframe-wrap"></div>
-        </div>
-        <div class="pcv-body">
-          <h3 class="pcv-title">GrowDigitali</h3>
-          <p class="pcv-desc">Digital marketing agency site with an SEO-first build, deployed on Vercel.</p>
-          <div class="pcv-tech">
-            <span class="chip">Next.js</span><span class="chip">Node.js</span><span class="chip">Vercel</span><span class="chip">SEO</span>
-          </div>
-          <div class="pcv-actions">
-            <a class="pcv-link" href="https://growdigitali.online" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Live ↗</a>
-            <button class="pcv-open" type="button" aria-label="Open full details">Details →</button>
-          </div>
-        </div>
-      </article>
+    <!-- Mobile / tablet: horizontal swipe carousel (same PROJECTS data) -->
+    <div class="ww-mobile" id="ww-mobile">
+      <div class="ww-track" id="ww-track" role="region" aria-roledescription="carousel" aria-label="Projects carousel — swipe sideways"></div>
+      <div class="ww-m-controls">
+        <button class="ww-m-nav" id="ww-prev" type="button" aria-label="Previous project">‹</button>
+        <div class="ww-dots" id="ww-dots"></div>
+        <button class="ww-m-nav" id="ww-next" type="button" aria-label="Next project">›</button>
+      </div>
+      <p class="ww-counter" id="ww-counter">01 / 11</p>
+      <div class="ww-progress" aria-hidden="true"><span id="ww-progress-bar"></span></div>
     </div>
 
-    <!-- Grid (remaining projects) -->
-    <div class="proj-grid-new" id="proj-grid">
-
-      <!-- FuleFashionHouse -->
-      <article class="proj-card-new rv" data-category="websites" data-project="fule" tabindex="0" role="button" aria-label="Open FuleFashionHouse project details">
-        <div class="pcv-cover" data-url="https://fulefashionhouse.in">
-          <span class="pcv-ghost">FF</span>
-          <span class="pcv-badge badge-live">● Live</span>
-          <span class="pcv-cat">Websites</span>
-          <div class="pcv-iframe-wrap"></div>
-        </div>
-        <div class="pcv-body">
-          <h3 class="pcv-title">FuleFashionHouse</h3>
-          <p class="pcv-desc">Fashion brand storefront with product catalog and responsive UI.</p>
-          <div class="pcv-tech">
-            <span class="chip">Next.js</span><span class="chip">Responsive UI</span>
-          </div>
-          <div class="pcv-actions">
-            <a class="pcv-link" href="https://fulefashionhouse.in" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Live ↗</a>
-            <button class="pcv-open" type="button" aria-label="Open full details">Details →</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- GoodMe -->
-      <article class="proj-card-new rv rv-1" data-category="websites" data-project="goodme" tabindex="0" role="button" aria-label="Open GoodMe project details">
-        <div class="pcv-cover" data-url="https://goodme.in">
-          <span class="pcv-ghost">GM</span>
-          <span class="pcv-badge badge-live">● Live</span>
-          <span class="pcv-cat">Websites</span>
-          <div class="pcv-iframe-wrap"></div>
-        </div>
-        <div class="pcv-body">
-          <h3 class="pcv-title">GoodMe</h3>
-          <p class="pcv-desc">Client site with clean brand-first UI, built with React &amp; Node.js.</p>
-          <div class="pcv-tech">
-            <span class="chip">React</span><span class="chip">Node.js</span>
-          </div>
-          <div class="pcv-actions">
-            <a class="pcv-link" href="https://goodme.in" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Live ↗</a>
-            <button class="pcv-open" type="button" aria-label="Open full details">Details →</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- Street Drop Shoes -->
-      <article class="proj-card-new rv rv-2" data-category="full-stack" data-project="streetdrop" tabindex="0" role="button" aria-label="Open Street Drop Shoes project details">
-        <div class="pcv-cover" data-url="TODO_URL">
-          <span class="pcv-ghost">SD</span>
-          <span class="pcv-badge badge-beta">● In Progress</span>
-          <span class="pcv-cat">Full-Stack</span>
-          <div class="pcv-iframe-wrap"></div>
-        </div>
-        <div class="pcv-body">
-          <h3 class="pcv-title">Street Drop Shoes</h3>
-          <p class="pcv-desc">Sneaker e-commerce with live inventory &amp; cart, powered by MongoDB &amp; REST APIs.</p>
-          <div class="pcv-tech">
-            <span class="chip">Next.js</span><span class="chip">MongoDB</span><span class="chip">REST API</span>
-          </div>
-          <div class="pcv-actions">
-            <span class="pcv-link disabled" aria-disabled="true">Link coming soon</span>
-            <button class="pcv-open" type="button" aria-label="Open full details">Details →</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- IshDev Portfolio -->
-      <article class="proj-card-new rv" data-category="websites" data-project="ishdev" tabindex="0" role="button" aria-label="Open IshDev Portfolio project details">
-        <div class="pcv-cover" data-url="https://ishdev.online">
-          <span class="pcv-ghost">IK</span>
-          <span class="pcv-badge badge-live">● Live</span>
-          <span class="pcv-cat">Websites</span>
-          <div class="pcv-iframe-wrap"></div>
-        </div>
-        <div class="pcv-body">
-          <h3 class="pcv-title">IshDev Portfolio</h3>
-          <p class="pcv-desc">Personal developer portfolio with 3D interactions, custom animations &amp; optimized performance.</p>
-          <div class="pcv-tech">
-            <span class="chip">Next.js</span><span class="chip">Three.js</span><span class="chip">GSAP</span>
-          </div>
-          <div class="pcv-actions">
-            <a class="pcv-link" href="https://ishdev.online" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Live ↗</a>
-            <button class="pcv-open" type="button" aria-label="Open full details">Details →</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- Space Warfare -->
-      <article class="proj-card-new rv rv-1" data-category="games" data-project="spacewarfare" tabindex="0" role="button" aria-label="Open Space Warfare project details">
-        <div class="pcv-cover" data-url="https://spacewarfareish.netlify.app/">
-          <span class="pcv-ghost">SW</span>
-          <span class="pcv-badge badge-live">● Live Demo</span>
-          <span class="pcv-cat">Games</span>
-          <div class="pcv-iframe-wrap"></div>
-        </div>
-        <div class="pcv-body">
-          <h3 class="pcv-title">Space Warfare</h3>
-          <p class="pcv-desc">Physics-driven browser game — 60fps loop, sprite animation, collision detection. Zero dependencies.</p>
-          <div class="pcv-tech">
-            <span class="chip">HTML5 Canvas</span><span class="chip">Vanilla JS</span><span class="chip">CSS3</span>
-          </div>
-          <div class="pcv-actions">
-            <a class="pcv-link" href="https://spacewarfareish.netlify.app/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Live ↗</a>
-            <button class="pcv-open" type="button" aria-label="Open full details">Details →</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- Gravity Hack -->
-      <article class="proj-card-new rv rv-2" data-category="games" data-project="gravityhack" tabindex="0" role="button" aria-label="Open Gravity Hack project details">
-        <div class="pcv-cover" data-url="https://grevitybreakestheloop.netlify.app/">
-          <span class="pcv-ghost">GH</span>
-          <span class="pcv-badge badge-live">● Live Demo</span>
-          <span class="pcv-cat">Games</span>
-          <div class="pcv-iframe-wrap"></div>
-        </div>
-        <div class="pcv-body">
-          <h3 class="pcv-title">Gravity Hack</h3>
-          <p class="pcv-desc">Gravity-mechanic puzzle game built from scratch on the Canvas API.</p>
-          <div class="pcv-tech">
-            <span class="chip">HTML5 Canvas</span><span class="chip">Vanilla JS</span>
-          </div>
-          <div class="pcv-actions">
-            <a class="pcv-link" href="https://grevitybreakestheloop.netlify.app/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Live ↗</a>
-            <button class="pcv-open" type="button" aria-label="Open full details">Details →</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- SOMI AI -->
-      <article class="proj-card-new rv" data-category="ai" data-project="somi" tabindex="0" role="button" aria-label="Open SOMI AI project details">
-        <div class="pcv-cover" data-url="TODO_URL">
-          <span class="pcv-ghost">SA</span>
-          <span class="pcv-badge badge-beta">● Beta</span>
-          <span class="pcv-cat">AI</span>
-          <div class="pcv-iframe-wrap"></div>
-        </div>
-        <div class="pcv-body">
-          <h3 class="pcv-title">SOMI AI</h3>
-          <p class="pcv-desc">Conversational AI app with real-time LLM streaming, prompt management &amp; rate limiting.</p>
-          <div class="pcv-tech">
-            <span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Python</span><span class="chip">LLM APIs</span><span class="chip">Streaming</span>
-          </div>
-          <div class="pcv-actions">
-            <span class="pcv-link disabled" aria-disabled="true">Link coming soon</span>
-            <button class="pcv-open" type="button" aria-label="Open full details">Details →</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- Jarvis AI -->
-      <article class="proj-card-new rv rv-1" data-category="ai" data-project="jarvis" tabindex="0" role="button" aria-label="Open Jarvis AI project details">
-        <div class="pcv-cover" data-url="TODO_URL">
-          <span class="pcv-ghost">JA</span>
-          <span class="pcv-badge badge-alpha">● Alpha</span>
-          <span class="pcv-cat">AI</span>
-          <div class="pcv-iframe-wrap"></div>
-        </div>
-        <div class="pcv-body">
-          <h3 class="pcv-title">Jarvis AI</h3>
-          <p class="pcv-desc">Voice-assisted AI interface with command parsing &amp; multi-modal response handling.</p>
-          <div class="pcv-tech">
-            <span class="chip">React</span><span class="chip">Node.js</span><span class="chip">LLM APIs</span>
-          </div>
-          <div class="pcv-actions">
-            <span class="pcv-link disabled" aria-disabled="true">Link coming soon</span>
-            <button class="pcv-open" type="button" aria-label="Open full details">Details →</button>
-          </div>
-        </div>
-      </article>
-
-    </div>
+    <noscript>
+      <p style="max-width:640px;margin:1.5rem auto;font-size:.85rem;line-height:2;color:var(--dark)">
+        Projects: ArtBid Hub, Ghumo Holidays, GrowDigitali, FuleFashionHouse, GoodMe,
+        Street Drop Shoes (coming soon), IshDev Portfolio, Space Warfare, Gravity Hack,
+        SOMI AI (coming soon), Jarvis AI (coming soon). Enable JavaScript to browse them interactively.
+      </p>
+    </noscript>
   </section>
 
   <!-- ── SKILLS v3.0 ── -->
   <section id="skills">
-    <div class="skills-header">
-      <div class="noise-dots"></div>
-      <h2 class="rv rv-1">
-        Technical Stack<br>
-        <span>Matrix Ops.</span>
-      </h2>
-    </div>
+    <div class="mc-wrap">
+      <div class="mc-head">
+        <div class="noise-dots" aria-hidden="true"></div>
+        <p class="s-label rv">04 — Technical Stack</p>
+        <h2 class="rv rv-1">Technical Stack<br><span>Matrix Ops.</span></h2>
+        <p class="mc-status rv rv-2"><span class="mc-status-dot" aria-hidden="true"></span> SYS.STATUS&nbsp; <b id="mc-total">32</b> MODULES LOADED · <b id="mc-expert">8</b> EXPERT-LEVEL</p>
+      </div>
 
-    <div class="skills-grid-v3 rv rv-2">
-      <!-- Category 1: Frontend Architecture -->
-      <div class="skill-card-v3 rv" style="--idx: 1">
-        <div class="matrix-bg-text-v3">// 0xFE_CORE</div>
-        <div class="card-header-v3">
-          <div class="card-icon-v3"><i class="fas fa-layer-group"></i></div>
-          <div class="card-title-v3">Frontend Architecture</div>
+      <!-- Interactive Lego stack builder (terminal frame) -->
+      <div class="lego-term rv rv-2" id="lego-term">
+        <div class="lego-titlebar">
+          <span class="lt-dots" aria-hidden="true"><i class="lt-dot lt-red"></i><i class="lt-dot lt-yellow"></i><i class="lt-dot lt-green"></i></span>
+          <span class="lt-title">ish@safe-space: ~/tech-stack — bash</span>
+          <span class="lt-xp" id="lego-xp">LEVEL: 0 XP</span>
         </div>
-        <div class="skills-list-v3">
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>HTML5 / CSS3</span><span class="tag-level-v3">EXPERT</span></div>
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>JavaScript ES6+</span><span class="tag-level-v3">EXPERT</span></div>
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>Next.js</span><span class="tag-level-v3">ADVANCED</span></div>
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>React</span><span class="tag-level-v3">ADVANCED</span></div>
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>Responsive Design</span><span class="tag-level-v3">ADVANCED</span></div>
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>Three.js</span><span class="tag-level-v3">INTERMEDIATE</span></div>
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>GSAP</span><span class="tag-level-v3">INTERMEDIATE</span></div>
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>SSR / SSG</span><span class="tag-level-v3">ADVANCED</span></div>
+        <div class="lego-body">
+          <div class="lego-left">
+            <p class="lego-hint">// click bricks to build the stack<span class="lego-cursor" aria-hidden="true"></span></p>
+            <div class="lego-tray" id="lego-tray"></div>
+            <div class="lego-actions">
+              <button class="lego-continue" id="lego-continue" type="button" hidden>Continue →</button>
+              <button class="lego-reset" id="lego-reset" type="button" hidden>Reset stack</button>
+            </div>
+          </div>
+          <div class="lego-right">
+            <div class="lego-tower-scale">
+              <div class="lego-tower" id="lego-tower">
+                <div class="lego-tower-bricks" id="lego-tower-bricks"></div>
+                <div class="lego-base" id="lego-base"></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Category 2: Intelligent Systems -->
-      <div class="skill-card-v3 rv" style="--idx: 2">
-        <div class="matrix-bg-text-v3">// 0xAI_ORCH</div>
-        <div class="card-header-v3">
-          <div class="card-icon-v3"><i class="fas fa-network-wired"></i></div>
-          <div class="card-title-v3">Intelligent Systems</div>
-        </div>
-        <div class="skills-list-v3">
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>Gen AI</span><span class="tag-level-v3">EXPERT</span></div>
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>Prompt Engineering</span><span class="tag-level-v3">EXPERT</span></div>
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>LLM APIs</span><span class="tag-level-v3">ADVANCED</span></div>
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>Neural Networks</span><span class="tag-level-v3">ADVANCED</span></div>
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>NLP</span><span class="tag-level-v3">ADVANCED</span></div>
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>Python Automation</span><span class="tag-level-v3">ADVANCED</span></div>
-        </div>
-      </div>
-
-      <!-- Category 3: Cloud & Enterprise -->
-      <div class="skill-card-v3 rv" style="--idx: 3">
-        <div class="matrix-bg-text-v3">// 0xCL_OPS</div>
-        <div class="card-header-v3">
-          <div class="card-icon-v3"><i class="fas fa-cloud"></i></div>
-          <div class="card-title-v3">Cloud &amp; Enterprise</div>
-        </div>
-        <div class="skills-list-v3">
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>Salesforce Admin</span><span class="tag-level-v3">ADVANCED</span></div>
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>Salesforce Dev</span><span class="tag-level-v3">ADVANCED</span></div>
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>Apex</span><span class="tag-level-v3">INTERMEDIATE</span></div>
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>WordPress</span><span class="tag-level-v3">ADVANCED</span></div>
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>Git / Version Control</span><span class="tag-level-v3">EXPERT</span></div>
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>Vercel</span><span class="tag-level-v3">ADVANCED</span></div>
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>CI / CD</span><span class="tag-level-v3">INTERMEDIATE</span></div>
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>Performance Optimization</span><span class="tag-level-v3">ADVANCED</span></div>
+            <div class="mc-grid rv rv-2">
+        <div class="mc-rail" id="mc-rail" role="tablist" aria-label="Skill categories"></div>
+        <div class="mc-panel" id="mc-panel" role="tabpanel" tabindex="0" aria-live="polite" aria-label="Skills in selected category">
+          <div class="mc-ghost" id="mc-ghost" aria-hidden="true">// 0xFE_CORE</div>
+          <div class="mc-panel-head">
+            <div class="mc-icon" aria-hidden="true"><i id="mc-icon" class="fas fa-layer-group"></i></div>
+            <div class="mc-head-text">
+              <p class="mc-code" id="mc-code">// 0xFE_CORE</p>
+              <h3 class="mc-title" id="mc-title">Frontend Architecture</h3>
+            </div>
+            <span class="mc-count" id="mc-count"></span>
+          </div>
+          <div class="mc-rows" id="mc-rows"></div>
         </div>
       </div>
 
-      <!-- Category 4: Core Logic & Data -->
-      <div class="skill-card-v3 rv" style="--idx: 4">
-        <div class="matrix-bg-text-v3">// 0xCD_DATA</div>
-        <div class="card-header-v3">
-          <div class="card-icon-v3"><i class="fas fa-database"></i></div>
-          <div class="card-title-v3">Core Logic &amp; Data</div>
-        </div>
-        <div class="skills-list-v3">
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>Python</span><span class="tag-level-v3">EXPERT</span></div>
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>Node.js</span><span class="tag-level-v3">EXPERT</span></div>
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>Express</span><span class="tag-level-v3">ADVANCED</span></div>
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>MongoDB</span><span class="tag-level-v3">ADVANCED</span></div>
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>SQL</span><span class="tag-level-v3">ADVANCED</span></div>
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>REST API</span><span class="tag-level-v3">EXPERT</span></div>
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>JWT</span><span class="tag-level-v3">ADVANCED</span></div>
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>C / C++</span><span class="tag-level-v3">INTERMEDIATE</span></div>
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>Linux / CLI</span><span class="tag-level-v3">ADVANCED</span></div>
-          <div class="skill-tag-v3"><span><div class="tag-dot-v3"></div>DBMS</span><span class="tag-level-v3">ADVANCED</span></div>
+      <!-- Currently Exploring strip -->
+      <div class="exploring-strip rv rv-3">
+        <span class="exploring-label">Currently Exploring</span>
+        <div class="exploring-tags">
+          <span class="tag">TypeScript</span>
+          <span class="tag">System Design</span>
+          <span class="tag">DSA</span>
+          <span class="tag">Cybersecurity</span>
+          <span class="tag">Salesforce Dev</span>
         </div>
       </div>
-    </div>
-
-    <!-- Currently Exploring strip -->
-    <div class="exploring-strip rv rv-3">
-      <span class="exploring-label">Currently Exploring</span>
-      <div class="exploring-tags">
-        <span class="tag">TypeScript</span>
-        <span class="tag">System Design</span>
-        <span class="tag">DSA</span>
-        <span class="tag">Cybersecurity</span>
-        <span class="tag">Salesforce Dev</span>
-      </div>
+      <noscript>
+        <p style="margin-top:1.5rem;font-size:.85rem;line-height:2;color:var(--dark)">
+          Frontend: HTML5/CSS3, JavaScript ES6+, Next.js, React, Three.js, GSAP ·
+          AI: Gen AI, LLM APIs, NLP, Python Automation ·
+          Cloud: Salesforce, Apex, WordPress, Vercel, CI/CD ·
+          Core: Python, Node.js, Express, MongoDB, SQL, REST API, JWT
+        </p>
+      </noscript>
     </div>
   </section>
 
-  <!-- ── CONTACT ── -->
-  <section id="contact">
-    <div class="s-num">05</div>
-    <p class="s-label rv">05 — Establish Connection</p>
-    <div class="s-div"></div>
-    <div class="contact-grid">
-      <div>
-        <h2 class="contact-big rv">
-          <span class="word">Let's</span> <span class="word">Work</span><br>
-          <span class="word">Together.</span>
-        </h2>
-        <p class="contact-desc rv rv-1">The mission isn't over. I'm always open to new projects, creative
-          collaborations, or just a good conversation about tech. If you've got an idea you'd like to bring to life —
-          I'd love to hear about it.</p>
-        <div class="contact-info rv rv-2">
-          <div class="ci-row">
-            <span class="ci-key">Email</span>
-            <a href="/cdn-cgi/l/email-protection#68011b0046031d05091a46180d1a1b07060904280f05090104460b0705"><span class="__cf_email__" data-cfemail="0c657f64226779616d7e227c697e7f63626d604c6b616d6560226f6361">[email&#160;protected]</span></a>
-          </div>
-          <div class="ci-row">
-            <span class="ci-key">Phone</span>
-            <a href="tel:+919467534977">+91 94675-34977</a>
-          </div>
-          <div class="ci-row">
-            <span class="ci-key">Web</span>
-            <a href="https://ishdev.online" target="_blank">ishdev.online</a>
-          </div>
-          <div class="ci-row">
-            <span class="ci-key">Loc</span>
-            <span>Tohana, Haryana · Remote</span>
-          </div>
-        </div>
-      </div>
-      <div>
-        <div class="socials rv rv-2">
-          <a href="https://github.com/anmolsiani" target="_blank" class="s-row"><span>GitHub</span><span
-              class="s-arr">↗</span></a>
-          <a href="https://linkedin.com/in/ish-kumar-475aaa337" target="_blank" class="s-row"><span>LinkedIn</span><span
-              class="s-arr">↗</span></a>
-          <a href="https://instagram.com/kiinda.ishh" target="_blank" class="s-row"><span>Instagram</span><span
-              class="s-arr">↗</span></a>
-          <a href="https://x.com/Ish_kumar_" target="_blank" class="s-row"><span>Twitter / X</span><span
-              class="s-arr">↗</span></a>
-          <a href="https://ishkumar1iiyuvbg.contra.com/" target="_blank" class="s-row"><span>Contra</span><span
-              class="s-arr">↗</span></a>
-          <a href="https://fiverr.com/ishkumar304" target="_blank" class="s-row"><span>Fiverr (public)</span><span
-              class="s-arr">↗</span></a>
-          <a href="https://www.fiverr.com/users/ishkumar304/seller_dashboard" target="_blank" class="s-row"><span>Fiverr (dashboard)</span><span
-              class="s-arr">↗</span></a>
-          <a href="https://www.truelancer.com/freelancer/ishkumar" target="_blank" class="s-row"><span>Truelancer</span><span
-              class="s-arr">↗</span></a>
-          <a href="https://reddit.com/user/who_anmol" target="_blank" class="s-row"><span>Reddit</span><span
-              class="s-arr">↗</span></a>
-        </div>
-        <a href="#hire-me" class="hire-big rv rv-3">HIRE ME ↗</a>
-      </div>
-    </div>
-  </section>
-
-
+    <!-- ── CONTACT ── -->
   <!-- ── HIRE ME / TERMINAL CONTACT FORM ── -->
   <section id="hire-me" class="terminal-section">
     <div class="terminal-container">
@@ -5824,6 +5052,64 @@
     </div>
   </section>
 
+  <section id="contact">
+    <div class="s-num">05</div>
+    <p class="s-label rv">05 — Establish Connection</p>
+    <div class="s-div"></div>
+    <div class="contact-grid">
+      <div>
+        <h2 class="contact-big rv">
+          <span class="word">Let's</span> <span class="word">Work</span><br>
+          <span class="word">Together.</span>
+        </h2>
+        <p class="contact-desc rv rv-1">The mission isn't over. I'm always open to new projects, creative
+          collaborations, or just a good conversation about tech. If you've got an idea you'd like to bring to life —
+          I'd love to hear about it.</p>
+        <div class="contact-info rv rv-2">
+          <div class="ci-row">
+            <span class="ci-key">Email</span>
+            <a href="mailto:ish.kumar.personal@gmail.com">ish.kumar.personal@gmail.com</a>
+          </div>
+          <div class="ci-row">
+            <span class="ci-key">Phone</span>
+            <a href="tel:+919467534977">+91 94675-34977</a>
+          </div>
+          <div class="ci-row">
+            <span class="ci-key">Web</span>
+            <a href="https://ishdev.online" target="_blank">ishdev.online</a>
+          </div>
+          <div class="ci-row">
+            <span class="ci-key">Loc</span>
+            <span>Tohana, Haryana · Remote</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="socials rv rv-2">
+          <a href="https://github.com/anmolsiani" target="_blank" class="s-row"><span>GitHub</span><span
+              class="s-arr">↗</span></a>
+          <a href="https://linkedin.com/in/ish-kumar-475aaa337" target="_blank" class="s-row"><span>LinkedIn</span><span
+              class="s-arr">↗</span></a>
+          <a href="https://instagram.com/kiinda.ishh" target="_blank" class="s-row"><span>Instagram</span><span
+              class="s-arr">↗</span></a>
+          <a href="https://x.com/Ish_kumar_" target="_blank" class="s-row"><span>Twitter / X</span><span
+              class="s-arr">↗</span></a>
+          <a href="https://ishkumar1iiyuvbg.contra.com/" target="_blank" class="s-row"><span>Contra</span><span
+              class="s-arr">↗</span></a>
+          <a href="https://fiverr.com/ishkumar304" target="_blank" class="s-row"><span>Fiverr (public)</span><span
+              class="s-arr">↗</span></a>
+          <a href="https://www.fiverr.com/users/ishkumar304/seller_dashboard" target="_blank" class="s-row"><span>Fiverr (dashboard)</span><span
+              class="s-arr">↗</span></a>
+          <a href="https://www.truelancer.com/freelancer/ishkumar" target="_blank" class="s-row"><span>Truelancer</span><span
+              class="s-arr">↗</span></a>
+          <a href="https://reddit.com/user/who_anmol" target="_blank" class="s-row"><span>Reddit</span><span
+              class="s-arr">↗</span></a>
+        </div>
+        <a href="#hire-me" class="hire-big rv rv-3">HIRE ME ↗</a>
+      </div>
+    </div>
+  </section>
+
   <!-- ── FOOTER ── -->
   <footer class="rv">
     <span>© 2026 Ish Kumar • All rights reserved</span>
@@ -5832,7 +5118,7 @@
   </footer>
   </main>
 
-  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
   <script>
     /* ═══════════════════════════════════════
@@ -6112,90 +5398,6 @@
       targets.forEach(t => obs.observe(t));
     })();
 
-    // 8. PROJECT SHOWCASE — legacy page-flip animation
-    //    Guarded so it does nothing when the legacy showcase is hidden.
-    (function initProjectShowcase() {
-      const section = document.getElementById('projects');
-      const legacy = document.querySelector('.legacy-showcase');
-      // Disable old scroll math — legacy showcase is hidden.
-      if (legacy) return;
-      const cards = Array.from({ length: 6 }, (_, i) => document.getElementById('pc' + i)).filter(el => el);
-      if (!section || cards.length === 0) return;
-
-      let isVisible = false;
-      const obs = new IntersectionObserver(entries => {
-          isVisible = entries[0].isIntersecting;
-      }, { threshold: 0 });
-      obs.observe(section);
-
-      let sectionTop = 0;
-      let sectionHeight = 0;
-      function cacheLayout() {
-         const rect = section.getBoundingClientRect();
-         const scrollY = window.lenis ? window.lenis.scroll : window.scrollY;
-         sectionTop = rect.top + scrollY;
-         sectionHeight = rect.height;
-      }
-      window.addEventListener('resize', cacheLayout, { passive: true });
-      cacheLayout();
-
-      function updateShowcase() {
-        if (!isVisible) return;
-
-        const scrollY = window.lenis ? window.lenis.scroll : window.scrollY;
-        const winH = window.innerHeight;
-        const totalHeight = sectionHeight - winH;
-
-        let progress = (scrollY - sectionTop) / totalHeight;
-        progress = Math.max(0, Math.min(1, progress));
-
-        const phaseSize = 1 / cards.length;
-
-        requestAnimationFrame(() => {
-            cards.forEach((card, idx) => {
-              const start = idx * phaseSize;
-              const end = (idx + 1) * phaseSize;
-
-              card.classList.remove('active', 'docked', 'peeling', 'docked-p1', 'docked-p2', 'docked-p3', 'docked-p4', 'docked-p5', 'docked-p6', 'shifted');
-
-              if (progress < start) {
-                const incomingProgress = (start - progress) / phaseSize;
-                card.style.transform = `translateY(${120 * incomingProgress}px) scale(${1 - 0.05 * incomingProgress})`;
-                card.style.opacity = 1 - incomingProgress;
-                card.style.zIndex = 10 + idx;
-              } else if (progress < end) {
-                const cardProgress = (progress - start) / phaseSize;
-                if (cardProgress < 0.7) {
-                  card.classList.add('active');
-                  card.style.transform = `translateY(0) rotateX(0) rotateY(0)`;
-                  card.style.opacity = 1;
-                  card.style.zIndex = 40;
-                } else {
-                  const peelProgress = (cardProgress - 0.7) / 0.3;
-                  card.classList.add('peeling');
-                  const rotX = -peelProgress * 15;
-                  const rotY = -peelProgress * 85;
-                  const transX = -peelProgress * 40;
-                  const transY = -peelProgress * 20;
-                  card.style.transform = `translate(${transX}vw, ${transY}vh) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(${1 - peelProgress * 0.7})`;
-                  card.style.opacity = 1 - peelProgress * 0.5;
-                  card.style.zIndex = 45;
-                }
-              } else {
-                card.classList.add('docked');
-                card.classList.add(`docked-p${idx + 1}`);
-                if (progress > end + phaseSize * 0.2) card.classList.add('shifted');
-                card.style.transform = '';
-                card.style.opacity = '';
-                card.style.zIndex = 50 + idx;
-              }
-            });
-        });
-      }
-
-      window.addEventListener('scroll_optimized', updateShowcase, { passive: true });
-      updateShowcase();
-    })();
   </script>
 
   <!-- 9. THREE.JS 3D BACKGROUND -->
@@ -6223,7 +5425,7 @@
         primaryColor: 0xf56a00,   // orange
         secondaryColor: 0x1793d1,   // blue
         particleColor: 0xf56a00,   // orange
-        particleCount: isMobile ? 220 : 700,
+        particleCount: isMobile ? 130 : 700,
         particleSize: 0.28,
         wireframeOpacity1: 0.28,    // torus opacity
         wireframeOpacity2: 0.22,    // icosahedron opacity
@@ -6260,7 +5462,7 @@
         });
 
         renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.25 : 1.5));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1 : 1.5));
         container.appendChild(renderer.domElement);
 
         scene.add(new THREE.AmbientLight(0xffffff, 0.6));
@@ -6448,7 +5650,7 @@
           if (i < text.length) {
             element.textContent += text.charAt(i);
             i++;
-            setTimeout(typeNextChar, speed + (Math.random() * 20));
+            setTimeout(typeNextChar, speed + (Math.random() * 8));
           } else {
             if (callback) callback();
           }
@@ -6474,10 +5676,10 @@
         const cmdHeader = document.querySelector('.typed-cmd-header');
         const headerOutput = document.querySelector('.term-header-output');
 
-        typeText(cmdHeader, 'cat section-info.txt', 40, () => {
+        typeText(cmdHeader, 'cat section-info.txt', 16, () => {
           setTimeout(() => {
             if (headerOutput) headerOutput.style.display = 'block';
-            setTimeout(startIntroLines, 600);
+            setTimeout(startIntroLines, 220);
           }, 400);
         });
       }
@@ -6502,13 +5704,13 @@
             if (line.color === 'orange') el.classList.add('orange');
             if (line.color === 'dim') el.classList.add('dim');
 
-            typeText(el, line.text, 30, () => {
+            typeText(el, line.text, 9, () => {
               currentLine++;
-              let delay = 300;
-              if (currentLine === 1) delay = 400;
-              if (currentLine === 5) delay = 500;
-              if (currentLine === 6) delay = 300;
-              if (currentLine === 8) delay = 400;
+              let delay = 120;
+              if (currentLine === 1) delay = 160;
+              if (currentLine === 5) delay = 200;
+              if (currentLine === 6) delay = 120;
+              if (currentLine === 8) delay = 160;
               setTimeout(typeNextLine, delay);
             });
           } else {
@@ -6537,13 +5739,13 @@
             const label = document.getElementById(field.labelId);
 
             wrapper.classList.add('visible');
-            typeText(label, field.text, 25, () => {
+            typeText(label, field.text, 9, () => {
               currentField++;
-              setTimeout(showNextField, 200);
+              setTimeout(showNextField, 90);
             });
           } else {
             SUBMIT_SECTION.style.opacity = '1';
-            typeText(document.getElementById('label-submit'), 'ish@safe-space:~/hire-me$ ./lets-talk-result --send', 25);
+            typeText(document.getElementById('label-submit'), 'ish@safe-space:~/hire-me$ ./lets-talk-result --send', 9);
           }
         }
         showNextField();
@@ -6973,402 +6175,878 @@
       stats.forEach(s => obs.observe(s));
     })();
 
-    // ── B. Project showcase — filter tabs + modal + hover preview ──
+    // ── B. Project showcase — Works Wheel (desktop) + carousel (mobile) + modal ──
+    // Single PROJECTS array feeds the wheel, the mobile carousel and the modal.
     (function initProjectsShowcase() {
-      // Full data per project (for modal)
-      const PROJECT_DATA = {
-        artbid: {
-          index: '01 / 11',
-          name: 'ArtBid Hub',
-          initials: 'AB',
-          status: 'Live',
-          badgeClass: 'badge-live',
-          category: 'Full-Stack',
-          desc: 'A modern online art auction platform where users can explore, bid, and purchase artwork. Features real-time bidding interface, clean gallery layout, responsive UI, and smooth animations.',
-          longDesc: 'ArtBid Hub is a full-stack real-time auction platform built with Next.js, React, Node.js and MongoDB. It ships with JWT authentication, AI-generated images, optimistic UI updates and SEO-first server-side rendering.',
-          tech: ['Next.js', 'React', 'Node.js', 'MongoDB', 'REST APIs', 'JWT', 'AI Images', 'Optimistic UI', 'SEO-first SSR', 'Vercel'],
-          highlights: [
-            'JWT-based authentication across sessions',
-            'AI-generated images for auction listings',
-            'Optimistic UI updates for snappy bidding',
-            'SEO-first SSR with Next.js',
-            'MongoDB + REST API backend'
-          ],
-          live: 'https://artbid-hub-rphs.vercel.app/',
-          mirror: null
-        },
-        ghumo: {
-          index: '02 / 11',
-          name: 'Ghumo Holidays',
-          initials: 'GH',
-          status: 'Production',
-          badgeClass: 'badge-production',
-          category: 'Websites',
-          desc: 'A travel and tourism website designed to showcase destinations and tour packages. Includes interactive sections, modern UI design, responsive layouts, and smooth navigation.',
-          longDesc: 'Ghumo Holidays is a travel booking platform offering 43 tour packages with a cart and WhatsApp-based checkout. It integrates WhatsApp API for order flow and EmailJS for booking confirmations.',
-          tech: ['Next.js', 'Node.js', 'WhatsApp API', 'EmailJS', 'Cart', 'Responsive UI'],
-          highlights: [
-            '43 tour packages listed and bookable',
-            'Cart + WhatsApp checkout flow',
-            'WhatsApp API integration',
-            'EmailJS confirmation emails',
-            'Responsive, mobile-first UI'
-          ],
-          live: 'https://ghumoholidays.in',
-          mirror: 'https://ghumoholidays.vercel.app/'
-        },
-        growdigitali: {
-          index: '03 / 11',
-          name: 'GrowDigitali',
-          initials: 'GD',
-          status: 'Live',
-          badgeClass: 'badge-live',
-          category: 'Websites',
-          desc: 'Digital marketing agency site with an SEO-first build, deployed on Vercel.',
-          longDesc: 'GrowDigitali is a digital marketing agency website built with Next.js and Node.js, focused on SEO-first structure and performance.',
-          tech: ['Next.js', 'Node.js', 'Vercel', 'SEO'],
-          highlights: ['SEO-first structure', 'Next.js + Node.js stack', 'Vercel deployment'],
-          live: 'https://growdigitali.online',
-          mirror: null
-        },
-        fule: {
-          index: '04 / 11',
-          name: 'FuleFashionHouse',
-          initials: 'FF',
-          status: 'Live',
-          badgeClass: 'badge-live',
-          category: 'Websites',
-          desc: 'Fashion brand storefront with product catalog and responsive UI.',
-          longDesc: 'FuleFashionHouse is a fashion brand storefront with a product catalog and responsive layout built on Next.js.',
-          tech: ['Next.js', 'Responsive UI', 'Catalog'],
-          highlights: ['Product catalog', 'Responsive layout', 'Next.js build'],
-          live: 'https://fulefashionhouse.in',
-          mirror: null
-        },
-        goodme: {
-          index: '05 / 11',
-          name: 'GoodMe',
-          initials: 'GM',
-          status: 'Live',
-          badgeClass: 'badge-live',
-          category: 'Websites',
-          desc: 'Client site with clean brand-first UI, built with React & Node.js.',
-          longDesc: 'GoodMe is a client website with a clean brand-first UI, built with React and Node.js.',
-          tech: ['React', 'Node.js'],
-          highlights: ['Brand-first UI', 'React + Node.js stack'],
-          live: 'https://goodme.in',
-          mirror: null
-        },
-        streetdrop: {
-          index: '06 / 11',
-          name: 'Street Drop Shoes',
-          initials: 'SD',
-          status: 'In Progress',
-          badgeClass: 'badge-beta',
-          category: 'Full-Stack',
-          desc: 'Sneaker e-commerce with live inventory & cart, powered by MongoDB & REST APIs.',
-          longDesc: 'Street Drop Shoes is a sneaker e-commerce platform with live inventory and cart functionality, using Next.js on the frontend and MongoDB + REST APIs on the backend.',
-          tech: ['Next.js', 'MongoDB', 'REST API'],
-          highlights: ['Live inventory', 'Cart functionality', 'MongoDB + REST API'],
-          live: 'TODO_URL',
-          mirror: null
-        },
-        ishdev: {
-          index: '07 / 11',
-          name: 'IshDev Portfolio',
-          initials: 'IK',
-          status: 'Live',
-          badgeClass: 'badge-live',
-          category: 'Websites',
-          desc: 'Personal developer portfolio with 3D interactions, custom animations & optimized performance.',
-          longDesc: 'A personal developer portfolio built with Next.js, Three.js and GSAP — featuring 3D interactions, custom animations and optimized performance.',
-          tech: ['Next.js', 'Three.js', 'GSAP', 'UI/UX'],
-          highlights: ['3D interactions', 'GSAP animations', 'Optimized performance'],
-          live: 'https://ishdev.online',
-          mirror: null
-        },
-        spacewarfare: {
-          index: '08 / 11',
-          name: 'Space Warfare',
-          initials: 'SW',
-          status: 'Live Demo',
-          badgeClass: 'badge-live',
-          category: 'Games',
-          desc: 'Physics-driven browser game — 60fps loop, sprite animation, collision detection. Zero dependencies.',
-          longDesc: 'Space Warfare (a.k.a. Space Destroyer) is a physics-driven browser game with a 60fps loop, sprite animation and collision detection, built with zero dependencies.',
-          tech: ['HTML5 Canvas', 'Vanilla JS', 'CSS3', 'Game Physics'],
-          highlights: ['60fps game loop', 'Sprite animation', 'Collision detection', 'Zero dependencies'],
-          live: 'https://spacewarfareish.netlify.app/',
-          mirror: null
-        },
-        gravityhack: {
-          index: '09 / 11',
-          name: 'Gravity Hack',
-          initials: 'GH',
-          status: 'Live Demo',
-          badgeClass: 'badge-live',
-          category: 'Games',
-          desc: 'Gravity-mechanic puzzle game built from scratch on the Canvas API.',
-          longDesc: 'Gravity Hack is a gravity-mechanic puzzle game built from scratch on the Canvas API.',
-          tech: ['HTML5 Canvas', 'Vanilla JS'],
-          highlights: ['Gravity-mechanic puzzle', 'Built on Canvas API', 'From-scratch engine'],
-          live: 'https://grevitybreakestheloop.netlify.app/',
-          mirror: null
-        },
-        somi: {
-          index: '10 / 11',
-          name: 'SOMI AI',
-          initials: 'SA',
-          status: 'Beta',
-          badgeClass: 'badge-beta',
-          category: 'AI',
-          desc: 'Conversational AI app with real-time LLM streaming, prompt management & rate limiting.',
-          longDesc: 'SOMI AI is a conversational AI app built with React, Node.js and Python that features real-time LLM streaming, prompt management and rate limiting.',
-          tech: ['React', 'Node.js', 'Python', 'LLM APIs', 'Streaming', 'Rate Limiting'],
-          highlights: ['Real-time LLM streaming', 'Prompt management', 'Rate limiting', 'React + Node.js + Python'],
-          live: 'TODO_URL',
-          mirror: null
-        },
-        jarvis: {
-          index: '11 / 11',
-          name: 'Jarvis AI',
-          initials: 'JA',
-          status: 'Alpha',
-          badgeClass: 'badge-alpha',
-          category: 'AI',
-          desc: 'Voice-assisted AI interface with command parsing & multi-modal response handling.',
-          longDesc: 'Jarvis AI is a voice-assisted AI interface built with React and Node.js, featuring command parsing and multi-modal response handling via LLM APIs.',
-          tech: ['React', 'Node.js', 'LLM APIs'],
-          highlights: ['Voice-assisted UI', 'Command parsing', 'Multi-modal response handling'],
-          live: 'TODO_URL',
-          mirror: null
-        }
-      };
+      const PROJECTS = [
+        { id:'artbid', name:'ArtBid Hub', initials:'AB', status:'Live', badgeClass:'badge-live', category:'Full-Stack',
+          g:'linear-gradient(135deg,#8b5cf6,#f56a00)', live:'https://artbid-hub-rphs.vercel.app/', mirror:null,
+          desc:'Real-time auction platform with JWT auth, AI-generated images, optimistic UI and SEO-first SSR.',
+          longDesc:'ArtBid Hub is a full-stack real-time auction platform built with Next.js, React, Node.js and MongoDB. It ships with JWT authentication, AI-generated images, optimistic UI updates and SEO-first server-side rendering.',
+          tech:['Next.js','React','Node.js','MongoDB','JWT','SSR'], highlights:['JWT-based authentication across sessions','AI-generated images for auction listings','Optimistic UI updates for snappy bidding','SEO-first SSR with Next.js','MongoDB + REST API backend'] },
+        { id:'ghumo', name:'Ghumo Holidays', initials:'GH', status:'Production', badgeClass:'badge-production', category:'Websites',
+          g:'linear-gradient(135deg,#38bdf8,#2563eb)', live:'https://ghumoholidays.in', mirror:'https://ghumoholidays.vercel.app/',
+          desc:'Travel booking platform — 43 tour packages, cart & WhatsApp checkout, EmailJS confirmation flow.',
+          longDesc:'Ghumo Holidays is a travel booking platform offering 43 tour packages with a cart and WhatsApp-based checkout. It integrates WhatsApp API for order flow and EmailJS for booking confirmations.',
+          tech:['Next.js','Node.js','WhatsApp API','EmailJS','Cart'], highlights:['43 tour packages listed and bookable','Cart + WhatsApp checkout flow','WhatsApp API integration','EmailJS confirmation emails','Responsive, mobile-first UI'] },
+        { id:'growdigitali', name:'GrowDigitali', initials:'GD', status:'Live', badgeClass:'badge-live', category:'Websites',
+          g:'linear-gradient(135deg,#34d399,#059669)', live:'https://growdigitali.online', mirror:null,
+          desc:'Digital marketing agency site with an SEO-first build, deployed on Vercel.',
+          longDesc:'GrowDigitali is a digital marketing agency website built with Next.js and Node.js, focused on SEO-first structure and performance.',
+          tech:['Next.js','Node.js','Vercel','SEO'], highlights:['SEO-first structure','Next.js + Node.js stack','Vercel deployment'] },
+        { id:'fule', name:'FuleFashionHouse', initials:'FF', status:'Live', badgeClass:'badge-live', category:'Websites',
+          g:'linear-gradient(135deg,#f472b6,#db2777)', live:'https://fulefashionhouse.in', mirror:null,
+          desc:'Fashion brand storefront with product catalog and responsive UI.',
+          longDesc:'FuleFashionHouse is a fashion brand storefront with a product catalog and responsive layout built on Next.js.',
+          tech:['Next.js','Responsive UI','Catalog'], highlights:['Product catalog','Responsive layout','Next.js build'] },
+        { id:'goodme', name:'GoodMe', initials:'GM', status:'Live', badgeClass:'badge-live', category:'Websites',
+          g:'linear-gradient(135deg,#fbbf24,#f59e0b)', live:'https://goodme.in', mirror:null,
+          desc:'Client site with clean brand-first UI, built with React & Node.js.',
+          longDesc:'GoodMe is a client website with a clean brand-first UI, built with React and Node.js.',
+          tech:['React','Node.js'], highlights:['Brand-first UI','React + Node.js stack'] },
+        { id:'streetdrop', name:'Street Drop Shoes', initials:'SD', status:'In Progress', badgeClass:'badge-beta', category:'Full-Stack',
+          g:'linear-gradient(135deg,#f87171,#dc2626)', live:null, mirror:null,
+          desc:'Sneaker e-commerce with live inventory & cart, powered by MongoDB & REST APIs.',
+          longDesc:'Street Drop Shoes is a sneaker e-commerce platform with live inventory and cart functionality, using Next.js on the frontend and MongoDB + REST APIs on the backend.',
+          tech:['Next.js','MongoDB','REST API'], highlights:['Live inventory','Cart functionality','MongoDB + REST API'] },
+        { id:'ishdev', name:'IshDev Portfolio', initials:'IK', status:'Live', badgeClass:'badge-live', category:'Websites',
+          g:'linear-gradient(135deg,#ff8c2a,#f56a00)', live:'https://ishdev.online', mirror:null,
+          desc:'Personal developer portfolio with 3D interactions, custom animations & optimized performance.',
+          longDesc:'A personal developer portfolio built with Next.js, Three.js and GSAP — featuring 3D interactions, custom animations and optimized performance.',
+          tech:['Next.js','Three.js','GSAP','UI/UX'], highlights:['3D interactions','GSAP animations','Optimized performance'] },
+        { id:'spacewarfare', name:'Space Warfare', initials:'SW', status:'Live Demo', badgeClass:'badge-live', category:'Games',
+          g:'linear-gradient(135deg,#818cf8,#4338ca)', live:'https://spacewarfareish.netlify.app/', mirror:null,
+          desc:'Physics-driven browser game — 60fps loop, sprite animation, collision detection. Zero dependencies.',
+          longDesc:'Space Warfare (a.k.a. Space Destroyer) is a physics-driven browser game with a 60fps loop, sprite animation and collision detection, built with zero dependencies.',
+          tech:['HTML5 Canvas','Vanilla JS','CSS3','Game Physics'], highlights:['60fps game loop','Sprite animation','Collision detection','Zero dependencies'] },
+        { id:'gravityhack', name:'Gravity Hack', initials:'GX', status:'Live Demo', badgeClass:'badge-live', category:'Games',
+          g:'linear-gradient(135deg,#2dd4bf,#0f766e)', live:'https://grevitybreakestheloop.netlify.app/', mirror:null,
+          desc:'Gravity-mechanic puzzle game built from scratch on the Canvas API.',
+          longDesc:'Gravity Hack is a gravity-mechanic puzzle game built from scratch on the Canvas API.',
+          tech:['HTML5 Canvas','Vanilla JS'], highlights:['Gravity-mechanic puzzle','Built on Canvas API','From-scratch engine'] },
+        { id:'somi', name:'SOMI AI', initials:'SA', status:'Beta', badgeClass:'badge-beta', category:'AI',
+          g:'linear-gradient(135deg,#a78bfa,#7c3aed)', live:null, mirror:null,
+          desc:'Conversational AI app with real-time LLM streaming, prompt management & rate limiting.',
+          longDesc:'SOMI AI is a conversational AI app built with React, Node.js and Python that features real-time LLM streaming, prompt management and rate limiting.',
+          tech:['React','Node.js','Python','LLM APIs','Streaming'], highlights:['Real-time LLM streaming','Prompt management','Rate limiting','React + Node.js + Python'] },
+        { id:'jarvis', name:'Jarvis AI', initials:'JA', status:'Alpha', badgeClass:'badge-alpha', category:'AI',
+          g:'linear-gradient(135deg,#22d3ee,#0369a1)', live:null, mirror:null,
+          desc:'Voice-assisted AI interface with command parsing & multi-modal response handling.',
+          longDesc:'Jarvis AI is a voice-assisted AI interface built with React and Node.js, featuring command parsing and multi-modal response handling via LLM APIs.',
+          tech:['React','Node.js','LLM APIs'], highlights:['Voice-assisted UI','Command parsing','Multi-modal response handling'] },
+      ];
+      const count = PROJECTS.length;
+      const last = Math.max(count - 1, 0);
+      const byId = id => PROJECTS.find(p => p.id === id);
+      const pad = n => String(n).padStart(2, '0');
 
-      // ── B1. Filter tabs ──
-      const tabs = document.querySelectorAll('.filter-tab');
-      const featuredRow = document.getElementById('proj-featured-row');
-      const gridRow = document.getElementById('proj-grid');
-      const allCards = document.querySelectorAll('.proj-card-new');
-
-      function applyFilter(filter) {
-        if (featuredRow) {
-          let visibleFeatured = 0;
-          featuredRow.querySelectorAll('.proj-card-new').forEach(card => {
-            const match = filter === 'all' || card.dataset.category === filter;
-            card.style.display = match ? '' : 'none';
-            if (match) visibleFeatured++;
-          });
-          featuredRow.style.display = visibleFeatured > 0 ? '' : 'none';
-        }
-        if (gridRow) {
-          gridRow.querySelectorAll('.proj-card-new').forEach(card => {
-            const match = filter === 'all' || card.dataset.category === filter;
-            card.style.display = match ? '' : 'none';
-          });
-        }
+      /* ── Modal (reused behaviour: focus trap, Esc, Lenis stop/start) ──
+         NOTE: #proj-modal markup sits AFTER this script in the document,
+         so elements must be looked up lazily at open time — looking them
+         up at init returned null and the modal could never open. */
+      const mEls = () => ({
+        overlay: document.getElementById('proj-modal'),
+        index: document.getElementById('proj-modal-index'),
+        ghost: document.getElementById('proj-modal-ghost'),
+        badge: document.getElementById('proj-modal-badge'),
+        title: document.getElementById('proj-modal-title'),
+        desc: document.getElementById('proj-modal-desc'),
+        tech: document.getElementById('proj-modal-tech'),
+        highlights: document.getElementById('proj-modal-highlights'),
+        actions: document.getElementById('proj-modal-actions'),
+        cover: document.getElementById('proj-modal-cover'),
+        close: document.getElementById('proj-modal-close')
+      });
+      let lastFocus = null;
+      let modalWired = false;
+      function wireModal() {
+        if (modalWired) return;
+        const els = mEls();
+        if (!els.overlay) return;
+        modalWired = true;
+        if (els.close) els.close.addEventListener('click', closeModal);
+        els.overlay.addEventListener('click', e => { if (e.target === els.overlay) closeModal(); });
       }
 
-      tabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-          tabs.forEach(t => {
-            t.classList.remove('active');
-            t.setAttribute('aria-selected', 'false');
-          });
-          tab.classList.add('active');
-          tab.setAttribute('aria-selected', 'true');
-          applyFilter(tab.dataset.filter);
-        });
-        tab.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            tab.click();
-          }
-        });
-      });
-
-      // ── B2. Modal ──
-      const modal = document.getElementById('proj-modal');
-      const modalIndex = document.getElementById('proj-modal-index');
-      const modalGhost = document.getElementById('proj-modal-ghost');
-      const modalBadge = document.getElementById('proj-modal-badge');
-      const modalTitle = document.getElementById('proj-modal-title');
-      const modalDesc = document.getElementById('proj-modal-desc');
-      const modalTech = document.getElementById('proj-modal-tech');
-      const modalHighlights = document.getElementById('proj-modal-highlights');
-      const modalActions = document.getElementById('proj-modal-actions');
-      const modalClose = document.getElementById('proj-modal-close');
-      let lastFocusedEl = null;
-
       function openModal(id) {
-        const data = PROJECT_DATA[id];
-        if (!data || !modal) return;
-        lastFocusedEl = document.activeElement;
-
-        modalIndex.textContent = 'Project ' + data.index + ' · ' + data.category;
-        modalGhost.textContent = data.initials;
-        modalBadge.className = 'pm-badge-modal ' + data.badgeClass;
-        modalBadge.textContent = data.status;
-        modalTitle.textContent = data.name;
-        modalDesc.textContent = data.longDesc || data.desc;
-
-        modalTech.innerHTML = '';
-        (data.tech || []).forEach(t => {
-          const span = document.createElement('span');
-          span.className = 'chip';
-          span.textContent = t;
-          modalTech.appendChild(span);
+        const p = byId(id);
+        const { overlay: modal, index: mIndex, ghost: mGhost, badge: mBadge, title: mTitle,
+                desc: mDesc, tech: mTech, highlights: mHigh, actions: mActs, cover: mCover, close: mClose } = mEls();
+        if (!p || !modal) return;
+        wireModal();
+        const i = PROJECTS.indexOf(p);
+        lastFocus = document.activeElement;
+        mIndex.textContent = 'Project ' + pad(i + 1) + ' / ' + pad(count) + ' · ' + p.category;
+        mGhost.textContent = p.initials;
+        mBadge.className = 'pm-badge-modal ' + p.badgeClass;
+        mBadge.textContent = p.status;
+        mTitle.textContent = p.name;
+        mDesc.textContent = p.longDesc || p.desc;
+        if (mCover) mCover.style.background = p.g;
+        mTech.innerHTML = ''; mHigh.innerHTML = ''; mActs.innerHTML = '';
+        (p.tech || []).forEach(tx => {
+          const s = document.createElement('span'); s.className = 'chip'; s.textContent = tx; mTech.appendChild(s);
         });
-
-        modalHighlights.innerHTML = '';
-        (data.highlights || []).forEach(h => {
-          const li = document.createElement('li');
-          li.textContent = h;
-          modalHighlights.appendChild(li);
+        (p.highlights || []).forEach(h => {
+          const li = document.createElement('li'); li.textContent = h; mHigh.appendChild(li);
         });
-
-        modalActions.innerHTML = '';
-        if (data.live && data.live !== 'TODO_URL') {
-          const a = document.createElement('a');
-          a.className = 'pm-btn';
-          a.href = data.live;
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-          a.innerHTML = 'Visit Live <span>↗</span>';
-          modalActions.appendChild(a);
+        if (p.live) {
+          const a = document.createElement('a'); a.className = 'pm-btn'; a.href = p.live;
+          a.target = '_blank'; a.rel = 'noopener noreferrer'; a.innerHTML = 'Visit Live <span>↗</span>'; mActs.appendChild(a);
         } else {
-          const btn = document.createElement('span');
-          btn.className = 'pm-btn disabled';
-          btn.setAttribute('aria-disabled', 'true');
-          btn.textContent = 'Link coming soon';
-          modalActions.appendChild(btn);
+          const b = document.createElement('span'); b.className = 'pm-btn disabled';
+          b.setAttribute('aria-disabled', 'true'); b.textContent = 'Link coming soon'; mActs.appendChild(b);
         }
-        if (data.mirror) {
-          const m = document.createElement('a');
-          m.className = 'pm-btn ghost';
-          m.href = data.mirror;
-          m.target = '_blank';
-          m.rel = 'noopener noreferrer';
-          m.innerHTML = 'Mirror <span>↗</span>';
-          modalActions.appendChild(m);
+        if (p.mirror) {
+          const m = document.createElement('a'); m.className = 'pm-btn ghost'; m.href = p.mirror;
+          m.target = '_blank'; m.rel = 'noopener noreferrer'; m.innerHTML = 'Mirror <span>↗</span>'; mActs.appendChild(m);
         }
-
         modal.classList.add('active');
         modal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
-        if (window.lenis) window.lenis.stop();
-        setTimeout(() => modalClose && modalClose.focus(), 50);
+        if (window.lenis) { try { window.lenis.stop(); } catch (e) {} }
+        setTimeout(() => mClose && mClose.focus(), 50);
       }
-
       function closeModal() {
+        const modal = document.getElementById('proj-modal');
         if (!modal) return;
         modal.classList.remove('active');
         modal.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
-        if (window.lenis) window.lenis.start();
-        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
-          try { lastFocusedEl.focus(); } catch (e) {}
-        }
+        if (window.lenis) { try { window.lenis.start(); } catch (e) {} }
+        if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
       }
-
-      allCards.forEach(card => {
-        card.addEventListener('click', (e) => {
-          if (e.target.closest('a')) return;
-          openModal(card.dataset.project);
-        });
-        card.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openModal(card.dataset.project);
-          }
-        });
-      });
-
-      if (modalClose) modalClose.addEventListener('click', closeModal);
-      if (modal) {
-        modal.addEventListener('click', (e) => {
-          if (e.target === modal) closeModal();
-        });
-      }
-      document.addEventListener('keydown', (e) => {
+      document.addEventListener('keydown', e => {
+        const modal = document.getElementById('proj-modal');
         if (e.key === 'Escape' && modal && modal.classList.contains('active')) closeModal();
       });
-
-      // Focus trap inside modal
-      document.addEventListener('keydown', (e) => {
+      document.addEventListener('keydown', e => {
+        const modal = document.getElementById('proj-modal');
         if (!modal || !modal.classList.contains('active') || e.key !== 'Tab') return;
-        const focusable = modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
-        if (!focusable.length) return;
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
+        const f = modal.querySelectorAll('a[href], button:not([disabled])');
+        if (!f.length) return;
+        const first = f[0], lastEl = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastEl.focus(); }
+        else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
       });
 
-      // ── B3. Hover preview (desktop only, lazy iframe, SINGLE active) ──
-      const isDesktop = () => window.matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)').matches;
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      /* ═══ Desktop wheel — ported WorksWheel geometry (vanilla) ═══ */
+      const stage = document.getElementById('ww-stage');
+      const wheel = document.getElementById('ww-wheel');
+      const labelEl = document.getElementById('ww-label');
+      const ringDeco = document.getElementById('ww-ring-deco');
+      const frontInfo = document.getElementById('ww-front-info');
+      const frontTitle = document.getElementById('ww-front-title');
+      const frontMeta = document.getElementById('ww-front-meta');
+      const frontBtn = document.getElementById('ww-front-btn');
+      const indexEl = document.getElementById('ww-index');
+      const cardRefs = [], faceRefs = [], indexBtns = [];
 
-      let currentPreview = null; // { wrap, iframe }
+      const CARD_H = 0.38, CARD_MAX_W = 0.34, CARD_RATIO = 1.45;
+      const STEP = 40, DRUM = 2.22, LENS = 2.7, RING_R = 1.14, BOW = 1.82;
+      const TITLE_R = 0.124, INDEX_R = 0.04, CULL = 1.6;
+      const WHEEL_UNITS = 480, DRAG_UNITS = 420, SETTLE = 190, EASE = 0.12;
+      const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+      const lerp = (a, b, tx) => a + (b - a) * tx;
+      const rad = d => (d * Math.PI) / 180;
+      const bowAt = (deg, bow) => -bow * (1 - Math.cos(rad(deg)));
 
-      function tearDownPreview() {
-        if (!currentPreview) return;
-        currentPreview.wrap.classList.remove('loaded');
-        const iframe = currentPreview.iframe;
-        setTimeout(() => {
-          if (iframe && iframe.parentNode) iframe.parentNode.removeChild(iframe);
-        }, 400);
-        currentPreview = null;
+      function place(ringDeg, drumDeg, ringR, drumR, bow, m) {
+        return 'translateX(' + (m * bowAt(drumDeg, bow)) + 'px)' +
+               ' rotateZ(' + ((1 - m) * ringDeg) + 'deg) translateY(' + (-(1 - m) * ringR) + 'px)' +
+               ' rotateX(' + (m * drumDeg) + 'deg) translateZ(' + (m * drumR) + 'px)';
       }
 
-      if (!prefersReduced && isDesktop()) {
-        allCards.forEach(card => {
-          const cover = card.querySelector('.pcv-cover');
-          const wrap = card.querySelector('.pcv-iframe-wrap');
-          if (!cover || !wrap) return;
-          const url = cover.dataset.url;
-          if (!url || url === 'TODO_URL') return;
+      let metrics = null;
+      function measure() {
+        if (!stage) return;
+        const w = stage.clientWidth, h = stage.clientHeight;
+        if (!w || !h) return;
+        const cardW = Math.min(h * CARD_H * CARD_RATIO, w * CARD_MAX_W);
+        const cardH = cardW / CARD_RATIO;
+        const drumR = cardH * DRUM, ringR = cardH * RING_R;
+        const ringScale = count ? clamp((((2 * Math.PI * ringR) / count) * 0.82) / (cardW || 1), 0.16, 1) : 1;
+        metrics = { cardW, cardH, ringR, ringScale, drumR, bow: cardH * BOW,
+                    depth: cardH * LENS, title: cardH * TITLE_R, index: Math.max(10, cardH * INDEX_R) };
+        stage.style.perspective = metrics.depth + 'px';
+        cardRefs.forEach(c => { if (c) { c.style.width = cardW + 'px'; c.style.height = cardH + 'px'; c.style.marginLeft = (-cardW / 2) + 'px'; c.style.marginTop = (-cardH / 2) + 'px'; } });
+        if (labelEl) labelEl.style.fontSize = metrics.title + 'px';
+        if (frontTitle) frontTitle.style.fontSize = metrics.title + 'px';
+        if (indexEl) indexEl.style.fontSize = metrics.index + 'px';
+      }
 
-          let hoverTimer = null;
+      let turn = 0, target = 0, activeIdx = -1, reduced = false, dragY = null, dragMoved = 0, suppressUntil = 0, settleTimer = 0;
+      const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const readReduced = () => { reduced = mq.matches; };
+      readReduced();
+      if (mq.addEventListener) mq.addEventListener('change', readReduced);
 
-          card.addEventListener('mouseenter', () => {
-            hoverTimer = setTimeout(() => {
-              // Only one live iframe at a time — loading several full
-              // websites at once was the single biggest hover-jank source.
-              if (currentPreview && currentPreview.wrap !== wrap) tearDownPreview();
+      function to(next) { target = clamp(next, 0, last + 1); }
 
-              if (wrap.dataset.loaded === '1') {
-                wrap.classList.add('loaded');
-                return;
-              }
+      /* Engagement gate — the wheel only hijacks page scroll while the
+         stage is properly in view. data-lenis-prevent is toggled live:
+         Lenis checks closest('[data-lenis-prevent]') on every wheel event,
+         and our handler runs at the target (before Lenis bubbles at
+         window), so removing the attribute at the edges hands the SAME
+         event to Lenis for an instant, smooth page scroll — no stuck
+         entry, no stuck exit. `released` latches until the stage leaves
+         the viewport or the user scrolls back inward / interacts. */
+      let engaged = false, released = false, autoOpened = false;
+      function stageEngaged() {
+        if (!stage || stage.clientWidth < 900) return false;
+        const r = stage.getBoundingClientRect();
+        const vh = window.innerHeight;
+        /* Engage once the stage fills most of the viewport. A tight band
+           (e.g. 86–98%) is skipped between wheel events during a fast
+           flick; 45%/55% gives a wide catch window while still letting
+           the page scroll freely through the entry/exit edges. */
+        return r.top <= vh * 0.45 && r.bottom >= vh * 0.55;
+      }
+      function setEngaged(on) {
+        if (engaged === on) return;
+        engaged = on;
+        if (!stage) return;
+        if (on) {
+          stage.setAttribute('data-lenis-prevent', '');
+          if (!autoOpened) { autoOpened = true; to(1); }
+        } else {
+          stage.removeAttribute('data-lenis-prevent');
+        }
+      }
+      function refreshEngagement() {
+        if (!stageEngaged()) { released = false; setEngaged(false); return; }
+        if (!engaged && !released) setEngaged(true);
+      }
+      function reengage() {
+        released = false;
+        if (stageEngaged()) setEngaged(true);
+      }
 
-              const iframe = document.createElement('iframe');
-              iframe.src = url;
-              iframe.loading = 'lazy';
-              iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups');
-              iframe.setAttribute('referrerpolicy', 'no-referrer');
-              iframe.setAttribute('tabindex', '-1');
-              iframe.setAttribute('aria-hidden', 'true');
-              iframe.addEventListener('load', () => {
-                wrap.dataset.loaded = '1';
-                if (currentPreview && currentPreview.wrap === wrap) wrap.classList.add('loaded');
-              });
-              wrap.appendChild(iframe);
-              currentPreview = { wrap, iframe };
-            }, 620);
-          }, { passive: true });
-
-          card.addEventListener('mouseleave', () => {
-            if (hoverTimer) { clearTimeout(hoverTimer); hoverTimer = null; }
-            wrap.classList.remove('loaded');
-          }, { passive: true });
+      function setFront(i) {
+        if (i === activeIdx) return;
+        activeIdx = i;
+        const p = PROJECTS[i]; if (!p) return;
+        stage.setAttribute('aria-activedescendant', 'ww-card-' + i);
+        if (frontTitle) {
+          frontTitle.textContent = p.name;
+          frontTitle.classList.remove('ww-pop'); void frontTitle.offsetWidth; frontTitle.classList.add('ww-pop');
+        }
+        if (frontMeta) frontMeta.innerHTML = '<b>' + p.category + '</b> · ' + p.status + '<br>' + p.tech.slice(0, 3).join(' · ');
+        indexBtns.forEach((b, bi) => {
+          b.classList.toggle('on', bi === i);
+          b.setAttribute('aria-current', bi === i ? 'true' : 'false');
         });
+        cardRefs.forEach((c, ci) => { if (c) c.setAttribute('aria-selected', ci === i ? 'true' : 'false'); });
       }
+
+      function draw() {
+        if (!metrics || !wheel) return;
+        const gap = target - turn;
+        if (Math.abs(gap) < 0.0005) turn = target; else turn += gap * (reduced ? 1 : EASE);
+        const t = turn, m = clamp(t, 0, 1), pos = Math.max(0, t - 1);
+        const { ringR, ringScale, drumR, bow } = metrics;
+        wheel.style.transform = 'translateZ(' + (-m * drumR) + 'px)';
+        for (let i = 0; i < count; i++) {
+          const d = i - pos, drumDeg = d * STEP, card = cardRefs[i];
+          if (card) {
+            card.style.transform = place(d * (360 / count), drumDeg, ringR, drumR, bow, m);
+            card.style.opacity = (m > 0.5 && Math.abs(d) > CULL) ? '0' : '1';
+            card.style.zIndex = String(Math.round(100 - Math.abs(d) * 2));
+          }
+          const face = faceRefs[i];
+          if (face) face.style.transform = 'scale(' + lerp(ringScale, 1, m) + ')';
+        }
+        if (labelEl) labelEl.style.opacity = String(1 - m);
+        if (ringDeco) ringDeco.style.opacity = String(1 - m);
+        if (frontInfo) { frontInfo.style.opacity = String(m); frontInfo.style.visibility = m > 0.6 ? 'visible' : 'hidden'; }
+        setFront(clamp(Math.round(pos), 0, last));
+      }
+
+      let rafId = null, wheelRunning = false;
+      function loop() {
+        if (!wheelRunning) return;
+        rafId = requestAnimationFrame(loop);
+        if (stage && stage.clientWidth >= 900) draw();
+      }
+      function startWheel() { if (wheelRunning) return; wheelRunning = true; rafId = requestAnimationFrame(loop); }
+      function stopWheel() { wheelRunning = false; if (rafId) cancelAnimationFrame(rafId); rafId = null; }
+
+      function buildWheel() {
+        if (!wheel) return;
+        wheel.innerHTML = ''; indexEl.innerHTML = '';
+        cardRefs.length = faceRefs.length = indexBtns.length = 0;
+        PROJECTS.forEach((p, i) => {
+          const card = document.createElement('div');
+          card.className = 'ww-card';
+          card.id = 'ww-card-' + i;
+          card.setAttribute('role', 'option');
+          card.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+          card.setAttribute('aria-label', p.name + ' — click for details');
+          card.innerHTML =
+            '<span class="ww-face"><span class="ww-cover" style="background:' + p.g + '">' +
+            '<span class="ww-ghost">' + p.initials + '</span>' +
+            '<span class="ww-badge">' + p.status + '</span>' +
+            '<span class="ww-cat">' + p.category + '</span>' +
+            '<span class="ww-view">View <span aria-hidden="true">↗</span></span>' +
+            '</span></span>';
+          card.addEventListener('click', () => {
+            if (Date.now() < suppressUntil) return;
+            if (i === activeIdx) openModal(p.id); else { reengage(); to(i + 1); }
+          });
+          wheel.appendChild(card);
+          cardRefs[i] = card;
+          faceRefs[i] = card.querySelector('.ww-face');
+
+          const li = document.createElement('li');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.innerHTML = pad(i + 1) + ' — ' + p.name;
+          btn.setAttribute('aria-label', 'Show ' + p.name);
+          btn.addEventListener('click', () => { reengage(); to(i + 1); });
+          li.appendChild(btn);
+          indexEl.appendChild(li);
+          indexBtns[i] = btn;
+        });
+        if (frontBtn) frontBtn.addEventListener('click', () => {
+          const p = PROJECTS[clamp(activeIdx, 0, last)];
+          if (p) openModal(p.id);
+        });
+        measure();
+      }
+
+      if (stage) {
+        buildWheel();
+        setFront(0);
+        if ('ResizeObserver' in window) {
+          const ro = new ResizeObserver(() => { measure(); if (wheelRunning) draw(); });
+          ro.observe(stage);
+        }
+        window.addEventListener('resize', () => { measure(); refreshEngagement(); if (wheelRunning) draw(); }, { passive: true });
+
+        stage.addEventListener('wheel', e => {
+          /* Entry/exit pass-through: while the stage is not properly in
+             view, do nothing — Lenis/native scroll carries the page. */
+          if (!stageEngaged()) { released = false; setEngaged(false); return; }
+          if (!engaged) {
+            if (released) {
+              /* Released at an edge: only an inward scroll re-engages. */
+              const backIn = (target >= last + 0.999 && e.deltaY < 0) || (target <= 0.001 && e.deltaY > 0);
+              if (!backIn) return; /* page keeps scrolling away — no stuck exit */
+              released = false;
+            }
+            setEngaged(true);
+          }
+          const next = target + e.deltaY / WHEEL_UNITS;
+          const outward = (next <= 0 && e.deltaY < 0) || (next >= last + 1 && e.deltaY > 0);
+          if (outward) {
+            /* Instant release: dropping the attribute now means Lenis's
+               own handler (bubbling later) takes THIS event and smooth-
+               scrolls the page. No tween lag, no stuck end. */
+            released = true;
+            setEngaged(false);
+            return;
+          }
+          e.preventDefault();
+          to(next);
+          window.clearTimeout(settleTimer);
+          settleTimer = window.setTimeout(() => to(Math.round(target)), SETTLE);
+        }, { passive: false });
+
+                stage.addEventListener('pointerdown', e => {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          dragY = e.clientY; dragMoved = 0;
+          stage.classList.add('dragging');
+          /* No setPointerCapture: capturing to the stage retargets the
+             click to the stage, so card clicks (modal) would never fire. */
+        });
+        stage.addEventListener('pointermove', e => {
+          if (dragY === null) return;
+          const dy = dragY - e.clientY;
+          dragMoved += Math.abs(dy);
+          to(target + dy / DRAG_UNITS);
+          dragY = e.clientY;
+        });
+        const endDrag = () => {
+          if (dragY === null) return;
+          dragY = null;
+          stage.classList.remove('dragging');
+          if (dragMoved > 6) suppressUntil = Date.now() + 300;
+          if (target > 1) to(Math.round(target));
+        };
+        stage.addEventListener('pointerup', endDrag);
+        stage.addEventListener('pointercancel', endDrag);
+
+        stage.addEventListener('keydown', e => {
+          if (e.key === 'ArrowDown') { reengage(); to(Math.round(target) + 1); }
+          else if (e.key === 'ArrowUp') { reengage(); to(Math.round(target) - 1); }
+          else if (e.key === 'Enter' && activeIdx >= 0) openModal(PROJECTS[activeIdx].id);
+          else return;
+          e.preventDefault();
+        });
+
+        // Start/stop the rAF loop only while the stage is on screen;
+        // engagement (scroll hijack) is refreshed here and on resize.
+        const wObs = new IntersectionObserver(entries => {
+          entries.forEach(en => {
+            if (en.isIntersecting) { startWheel(); draw(); refreshEngagement(); }
+            else { stopWheel(); released = false; setEngaged(false); }
+          });
+        }, { threshold: 0.02 });
+        wObs.observe(stage);
+        /* Also refresh on scroll: Lenis momentum can carry the stage
+           through the engagement window between wheel events. */
+        let engTicking = false;
+        window.addEventListener('scroll', () => {
+          if (engTicking) return;
+          engTicking = true;
+          requestAnimationFrame(() => { engTicking = false; refreshEngagement(); });
+        }, { passive: true });
+        wObs.observe(stage);
+      }
+
+      /* ═══ Mobile carousel (same data) ═══ */
+      const track = document.getElementById('ww-track');
+      const dotsEl = document.getElementById('ww-dots');
+      const counterEl = document.getElementById('ww-counter');
+      const barEl = document.getElementById('ww-progress-bar');
+      const prevBtn = document.getElementById('ww-prev');
+      const nextBtn = document.getElementById('ww-next');
+      let mIdx = 0;
+
+      function cardStep() {
+        if (!track || !track.children.length) return 320;
+        const c = track.children[0].getBoundingClientRect();
+        return c.width + 16;
+      }
+      function syncCarousel() {
+        if (!track) return;
+        const step = cardStep();
+        const idx = clamp(Math.round(track.scrollLeft / step), 0, last);
+        mIdx = idx;
+        Array.prototype.forEach.call(track.children, (c, ci) => c.classList.toggle('is-active', ci === idx));
+        if (dotsEl) Array.prototype.forEach.call(dotsEl.children, (d, di) => d.classList.toggle('on', di === idx));
+        if (counterEl) counterEl.textContent = pad(idx + 1) + ' / ' + pad(count);
+        if (barEl) {
+          const max = track.scrollWidth - track.clientWidth;
+          barEl.style.transform = 'scaleX(' + (max > 0 ? track.scrollLeft / max : 0) + ')';
+        }
+      }
+      function goToCard(i) {
+        if (!track) return;
+        track.scrollTo({ left: clamp(i, 0, last) * cardStep(), behavior: reduced ? 'auto' : 'smooth' });
+      }
+
+      if (track) {
+        PROJECTS.forEach((p, i) => {
+          const card = document.createElement('article');
+          card.className = 'ww-m-card';
+          card.tabIndex = 0;
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-label', p.name + ' — open details');
+          const liveHtml = p.live
+            ? '<a class="ww-m-live" href="' + p.live + '" target="_blank" rel="noopener noreferrer">Live ↗</a>'
+            : '<span class="ww-m-live disabled" aria-disabled="true">Soon</span>';
+          card.innerHTML =
+            '<div class="ww-m-cover" style="background:' + p.g + '">' +
+              '<span class="ww-ghost">' + p.initials + '</span>' +
+              '<span class="ww-badge">' + p.status + '</span>' +
+              '<span class="ww-cat">' + p.category + '</span>' +
+            '</div>' +
+            '<div class="ww-m-body">' +
+              '<h3 class="ww-m-title">' + p.name + '</h3>' +
+              '<p class="ww-m-desc">' + p.desc + '</p>' +
+              '<div class="ww-m-tech">' + p.tech.slice(0, 4).map(tx => '<span class="chip">' + tx + '</span>').join('') + '</div>' +
+              '<div class="ww-m-actions">' + liveHtml + '<button class="ww-m-open" type="button">Details →</button></div>' +
+            '</div>';
+          card.addEventListener('click', e => { if (e.target.closest('a')) return; openModal(p.id); });
+          card.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(p.id); }
+          });
+          track.appendChild(card);
+
+          if (dotsEl) {
+            const d = document.createElement('button');
+            d.type = 'button'; d.className = 'ww-dot';
+            d.setAttribute('aria-label', 'Go to ' + p.name);
+            d.addEventListener('click', () => goToCard(i));
+            dotsEl.appendChild(d);
+          }
+        });
+        let ticking = false;
+        track.addEventListener('scroll', () => {
+          if (ticking) return; ticking = true;
+          requestAnimationFrame(() => { ticking = false; syncCarousel(); });
+        }, { passive: true });
+        if (prevBtn) prevBtn.addEventListener('click', () => goToCard(mIdx - 1));
+        if (nextBtn) nextBtn.addEventListener('click', () => goToCard(mIdx + 1));
+        window.addEventListener('resize', syncCarousel, { passive: true });
+        requestAnimationFrame(syncCarousel);
+      }
+    })();
+
+    // ── B3. Tech Stack — Interactive Lego builder (vanilla port) ──
+    (function initLegoBuilder() {
+      const term = document.getElementById('lego-term');
+      const trayEl = document.getElementById('lego-tray');
+      const towerBricksEl = document.getElementById('lego-tower-bricks');
+      const towerEl = document.getElementById('lego-tower');
+      const baseEl = document.getElementById('lego-base');
+      const xpEl = document.getElementById('lego-xp');
+      const contBtn = document.getElementById('lego-continue');
+      const resetBtn = document.getElementById('lego-reset');
+      const hintEl = document.querySelector('.lego-hint');
+      if (!term || !trayEl || !towerBricksEl || !towerEl || !baseEl) return;
+
+      const STUD_WIDTH = 65, ROW_HEIGHT = 80, COLS = 6, APEX_HEIGHT = 150;
+      const THEMES = {
+        blue:  { wall:'linear-gradient(90deg,#1e3a8a,#1d4ed8 20%,#2563eb 38%,#3b82f6 50%,#2563eb 62%,#1d4ed8 80%,#1e3a8a)', cap:'linear-gradient(135deg,#93c5fd,#60a5fa 40%,#3b82f6 70%,#2563eb)', shadow:'radial-gradient(ellipse,rgba(0,0,80,.6),transparent 70%)', rim:'rgba(255,255,255,.7)' },
+        dark:  { wall:'linear-gradient(90deg,#09090b,#18181b 20%,#27272a 38%,#3f3f46 50%,#27272a 62%,#18181b 80%,#09090b)', cap:'linear-gradient(135deg,#52525b,#3f3f46 40%,#27272a 70%,#18181b)', shadow:'radial-gradient(ellipse,rgba(0,0,0,.8),transparent 70%)', rim:'rgba(255,255,255,.2)' },
+        green: { wall:'linear-gradient(90deg,#087028,#10923b 20%,#1ab84d 38%,#20cc55 50%,#1ab84d 62%,#10923b 80%,#087028)', cap:'linear-gradient(135deg,#42f585,#25dd62 40%,#18c04e 70%,#10a040)', shadow:'radial-gradient(ellipse,rgba(0,40,0,.6),transparent 70%)', rim:'rgba(255,255,255,.7)' },
+        orange:{ wall:'linear-gradient(90deg,#9a3d00,#c2510a 20%,#e86a10 38%,#ff7d1f 50%,#e86a10 62%,#c2510a 80%,#9a3d00)', cap:'linear-gradient(135deg,#ffb37a,#ff8c2a 40%,#ff6a00 70%,#e85d04)', shadow:'radial-gradient(ellipse,rgba(80,30,0,.6),transparent 70%)', rim:'rgba(255,255,255,.7)' },
+        red:   { wall:'linear-gradient(90deg,#7f1d1d,#b91c1c 20%,#dc2626 38%,#ef4444 50%,#dc2626 62%,#b91c1c 80%,#7f1d1d)', cap:'linear-gradient(135deg,#fca5a5,#f87171 40%,#ef4444 70%,#dc2626)', shadow:'radial-gradient(ellipse,rgba(80,0,0,.6),transparent 70%)', rim:'rgba(255,255,255,.7)' }
+      };
+      const svgNext = '<svg viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true"><path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"/></svg>';
+      const svgThree = '<svg viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true"><path d="M.38 0a.268.268 0 0 0-.256.332l2.894 11.716a.268.268 0 0 0 .01.04l2.89 11.708a.268.268 0 0 0 .447.128L23.802 7.15a.268.268 0 0 0-.112-.45l-5.784-1.667a.268.268 0 0 0-.123-.035L6.38 1.715a.268.268 0 0 0-.144-.04L.456.01A.268.268 0 0 0 .38 0zm.374.654L5.71 2.08 1.99 5.664zM6.61 2.34l4.864 1.4-3.65 3.515zm-.522.12l1.217 4.926-4.877-1.4zm6.28 1.538l4.878 1.404-3.662 3.53zm-.52.13l1.208 4.9-4.853-1.392zm6.3 1.534l4.947 1.424-3.715 3.574zm-.524.12l1.215 4.926-4.876-1.398zm-15.432.696l4.964 1.424-3.726 3.586zM8.047 8.15l4.877 1.4-3.66 3.527zm-.518.137l1.236 5.017-4.963-1.432zm6.274 1.535l4.965 1.425-3.73 3.586zm-.52.127l1.235 5.012-4.958-1.43zm-9.63 2.438l4.873 1.406-3.656 3.523zm5.854 1.687l4.863 1.403-3.648 3.51zm-.54.04l1.214 4.927-4.875-1.4zm-3.896 4.02l5.037 1.442-3.782 3.638z"/></svg>';
+      const svgMotion = '<svg viewBox="0 0 24 24" width="18" height="18" fill="#fff" aria-hidden="true"><path d="M4 0h16v8h-8zM4 8h8l8 8H4zM4 16h8v8z"/></svg>';
+
+      const MODULES = [
+        { id:'react', name:'React', sub:'UI Library', studs:4, icon:'<i class="fab fa-react" aria-hidden="true"></i>', iconBg:'rgba(0,0,0,.22)', top:'#38bdf8', face:'linear-gradient(180deg,#0ea5e9,#0284c7 50%,#0369a1)', bottom:'#075985', theme:'blue', studText:'Re' },
+        { id:'next', name:'Next.js', sub:'App Router', studs:4, icon:svgNext, iconBg:'rgba(255,255,255,.12)', top:'#27272a', face:'linear-gradient(180deg,#3f3f46,#27272a 50%,#18181b)', bottom:'#09090b', theme:'dark', studText:'Nx' },
+        { id:'node', name:'Node.js', sub:'Runtime', studs:4, icon:'<i class="fab fa-node-js" aria-hidden="true"></i>', iconBg:'rgba(0,0,0,.22)', top:'#4ade80', face:'linear-gradient(180deg,#22c55e,#16a34a 50%,#15803d)', bottom:'#14532d', theme:'green', studText:'Nd' },
+        { id:'three', name:'Three.js', sub:'WebGL 3D', studs:4, icon:svgThree, iconBg:'rgba(255,255,255,.12)', top:'#9ca3af', face:'linear-gradient(180deg,#6b7280,#4b5563 50%,#374151)', bottom:'#1f2937', theme:'dark', studText:'3D' },
+        { id:'ts', name:'TypeScript', sub:'Type Safety', studs:3, icon:'<span class="lb-mono">TS</span>', iconBg:'rgba(0,0,0,.28)', top:'#60a5fa', face:'linear-gradient(180deg,#2563eb,#1d4ed8 50%,#1e40af)', bottom:'#172554', theme:'blue', studText:'Ts' },
+        { id:'css', name:'CSS', sub:'Styling', studs:2, icon:'<i class="fab fa-css3-alt" aria-hidden="true"></i>', iconBg:'rgba(0,0,0,.22)', top:'#2dd4bf', face:'linear-gradient(180deg,#14b8a6,#0d9488 50%,#0f766e)', bottom:'#134e4a', theme:'green', studText:'{}' },
+        { id:'gsap', name:'GSAP', sub:'Animations', studs:2, icon:svgMotion, iconBg:'rgba(255,255,255,.14)', top:'#bef264', face:'linear-gradient(180deg,#84cc16,#65a30d 50%,#4d7c0f)', bottom:'#365314', theme:'green', studText:'Gs' },
+        { id:'mongo', name:'MongoDB', sub:'Database', studs:3, icon:'<i class="fas fa-database" aria-hidden="true"></i>', iconBg:'rgba(0,0,0,.28)', top:'#86efac', face:'linear-gradient(180deg,#15803d,#166534 50%,#052e16)', bottom:'#022c22', theme:'green', studText:'Mg' },
+        { id:'tailwind', name:'Tailwind', sub:'Utility CSS', studs:3, icon:'<i class="fas fa-wind" aria-hidden="true"></i>', iconBg:'rgba(255,255,255,.14)', top:'#67e8f9', face:'linear-gradient(180deg,#06b6d4,#0891b2 50%,#0e7490)', bottom:'#164e63', theme:'blue', studText:'Tw' }
+      ];
+      const byId = id => MODULES.find(m => m.id === id);
+      let equipped = [];
+      const animating = {};
+      const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let reduced = mqReduced.matches;
+      if (mqReduced.addEventListener) mqReduced.addEventListener('change', e => { reduced = e.matches; });
+
+      function studsRow(count, themeKey, hidden, studText) {
+        const th = THEMES[themeKey] || THEMES.blue;
+        let html = '';
+        for (let i = 0; i < count; i++) {
+          if (hidden && hidden.indexOf(i) !== -1) { html += '<span class="lb-stud" aria-hidden="true"></span>'; continue; }
+          html += '<span class="lb-stud" aria-hidden="true">' +
+            '<span class="lb-shadow" style="--shadow:' + th.shadow + '"></span>' +
+            '<span class="lb-wall" style="--wall:' + th.wall + '"></span>' +
+            '<span class="lb-cap" style="--cap:' + th.cap + ';--rim:' + th.rim + '"><span>' + studText + '</span></span>' +
+            '</span>';
+        }
+        return html;
+      }
+
+      function brickHTML(mod, hiddenStuds) {
+        const compact = mod.studs <= 2;
+        return '<span class="lb-top" style="height:19px;background:linear-gradient(to bottom,' + mod.top + ',' + mod.top + ');border-radius:4px 4px 0 0;box-shadow:inset 0 0 4px rgba(0,0,0,.28)">' +
+          '<span class="lb-studs">' + studsRow(mod.studs, mod.theme, hiddenStuds, mod.studText) + '</span></span>' +
+          '<span class="lb-face' + (compact ? '' : '') + '" style="background:' + mod.face + '"><span class="lb-glow"></span>' +
+          '<span class="lb-inner' + (compact ? ' lb-compact-inner' : '') + '">' +
+          '<span class="lb-icon" style="--iconbg:' + mod.iconBg + '">' + mod.icon + '</span>' +
+          '<span class="lb-name"' + (mod.name.length > 8 ? ' style="font-size:.8rem"' : mod.name.length > 6 ? ' style="font-size:.9rem"' : '') + '>' + mod.name + '</span></span></span>' +
+          '<span class="lb-bottom" style="height:15px;background:' + mod.bottom + ';border-radius:0 0 4px 4px"></span>';
+      }
+
+      function wrapHTML(mod, hiddenStuds, inTower) {
+        const act = equipped.indexOf(mod.id) !== -1;
+        const label = (act ? 'Remove ' : 'Equip ') + mod.name + ' — ' + mod.sub;
+        return '<div class="lego-brick-wrap' + (mod.studs <= 2 ? ' lb-compact' : '') + '" data-brick="' + mod.id + '" style="width:' + (mod.studs * STUD_WIDTH) + 'px;--bw:' + (mod.studs * STUD_WIDTH) + 'px">' +
+          '<button type="button" class="lego-brick" data-id="' + mod.id + '" aria-label="' + label + '">' +
+          brickHTML(mod, hiddenStuds) + '</button></div>';
+      }
+
+      function computeGrid() {
+        const grid = [];
+        const positioned = equipped.map(id => {
+          const mod = byId(id);
+          let placedRow = -1, placedCol = -1;
+          for (let r = 0; r < 20; r++) {
+            if (!grid[r]) grid[r] = new Array(COLS).fill(null);
+            let contiguous = 0;
+            for (let c = 0; c < COLS; c++) {
+              if (!grid[r][c]) {
+                contiguous++;
+                if (contiguous === mod.studs) { placedRow = r; placedCol = c - mod.studs + 1; break; }
+              } else contiguous = 0;
+            }
+            if (placedRow !== -1) break;
+          }
+          if (placedRow === -1) { placedRow = 0; placedCol = 0; }
+          for (let i = 0; i < mod.studs; i++) grid[placedRow][placedCol + i] = id;
+          return { mod, row: placedRow, col: placedCol };
+        });
+        return { grid, positioned };
+      }
+
+      function render() {
+        const { grid, positioned } = computeGrid();
+        // Tray: unequipped bricks
+        trayEl.innerHTML = MODULES.filter(m => equipped.indexOf(m.id) === -1)
+          .map(m => wrapHTML(m, [], false)).join('');
+        // Tower bricks
+        towerBricksEl.innerHTML = positioned.map(p => {
+          const hidden = [];
+          const above = grid[p.row + 1];
+          if (above) for (let i = 0; i < p.mod.studs; i++) {
+            const occ = above[p.col + i];
+            if (occ && !animating[occ]) hidden.push(i);
+          }
+          return '<div style="position:absolute;bottom:' + (p.row * ROW_HEIGHT) + 'px;left:' + (p.col * STUD_WIDTH) + 'px;z-index:' + ((p.row + 1) * 10) + '">' +
+            wrapHTML(p.mod, hidden, true) + '</div>';
+        }).join('');
+        // Base brick (Ish Kumar) with first-row stud hiding
+        const baseHidden = [];
+        if (grid[0]) grid[0].forEach((occ, idx) => { if (occ && !animating[occ]) baseHidden.push(idx); });
+        const xp = equipped.length * 10;
+        baseEl.innerHTML =
+          '<span class="lb-top" style="height:19px;background:linear-gradient(to bottom,#fbbf24,#f59e0b);border-radius:4px 4px 0 0;box-shadow:inset 0 0 4px rgba(0,0,0,.28)">' +
+          '<span class="lb-studs">' + studsRow(6, 'orange', baseHidden, 'IK') + '</span></span>' +
+          '<span class="lb-face lbase-face" style="background:linear-gradient(180deg,#facc15,#eab308 50%,#ca8a04)">' +
+          '<span class="lbase-inner"><span class="lbase-icon"><i class="fas fa-user" aria-hidden="true"></i></span>' +
+          '<span><span class="lbase-name">Ish Kumar</span><span class="lbase-sub" style="display:block">' +
+          (equipped.length === 0 ? 'Select technologies' : 'Level: ' + xp + 'XP') + '</span></span></span></span>' +
+          '<span class="lb-bottom" style="height:15px;background:#a16207;border-radius:0 0 4px 4px"></span>';
+        // Tower growth pushes the stack down in its column
+        const towerHeight = positioned.length ? (Math.max.apply(null, positioned.map(p => p.row)) + 1) * ROW_HEIGHT : 0;
+        towerEl.style.marginTop = towerHeight + 'px';
+        // XP + actions
+        if (xpEl) xpEl.textContent = 'LEVEL: ' + xp + ' XP';
+        const has = equipped.length > 0;
+        if (contBtn) contBtn.hidden = !has;
+        if (resetBtn) resetBtn.hidden = !has;
+        if (hintEl) hintEl.firstChild.textContent = has
+          ? '// tower online — click a brick to ' + (equipped.length >= MODULES.length ? 'remove it' : 'add/remove modules')
+          : '// click bricks to build the stack';
+      }
+
+      function bounceTower() {
+        towerEl.classList.remove('bounce');
+        void towerEl.offsetWidth;
+        towerEl.classList.add('bounce');
+      }
+
+      function animateTo(el, startRect, id) {
+        const endRect = el.getBoundingClientRect();
+        const dx = startRect.left - endRect.left;
+        const dy = startRect.top - endRect.top;
+        const apexY = Math.min(dy, 0) - APEX_HEIGHT;
+        const anim = el.animate([
+          { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(1,1)', filter: 'drop-shadow(0px 10px 15px rgba(0,0,0,.2))', offset: 0 },
+          { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(1.1,0.85)', filter: 'drop-shadow(0px 5px 5px rgba(0,0,0,.3))', offset: 0.15 },
+          { transform: 'translate(' + dx * 0.75 + 'px,' + (dy + (apexY - dy) * 0.5) + 'px) scale(0.9,1.15)', filter: 'drop-shadow(0px 30px 20px rgba(0,0,0,.05))', offset: 0.35 },
+          { transform: 'translate(' + dx * 0.5 + 'px,' + apexY + 'px) scale(1,1)', filter: 'drop-shadow(0px 40px 20px rgba(0,0,0,0))', offset: 0.55 },
+          { transform: 'translate(' + dx * 0.25 + 'px,' + (apexY * 0.5) + 'px) scale(0.9,1.15)', filter: 'drop-shadow(0px 30px 20px rgba(0,0,0,.05))', offset: 0.75 },
+          { transform: 'translate(0px,0px) scale(1.15,0.85)', filter: 'drop-shadow(0px 5px 5px rgba(0,0,0,.3))', offset: 0.9 },
+          { transform: 'translate(0px,0px) scale(1,1)', filter: 'drop-shadow(0px 10px 15px rgba(0,0,0,.2))', offset: 1 }
+        ], { duration: 1200, easing: 'cubic-bezier(0.25,1,0.5,1)', fill: 'both' });
+        anim.onfinish = () => {
+          el.style.transform = '';
+          el.style.filter = '';
+          delete animating[id];
+          bounceTower();
+          render();
+        };
+      }
+
+      function toggleEquip(id, btn) {
+        if (animating[id]) return;
+        const wrap = btn.closest('.lego-brick-wrap');
+        if (!wrap) return;
+        const startRect = wrap.getBoundingClientRect();
+        const equipping = equipped.indexOf(id) === -1;
+        if (equipping) equipped.push(id);
+        else equipped = equipped.filter(x => x !== id);
+        if (reduced) { render(); return; }
+        animating[id] = startRect;
+        render();
+        const container = equipping ? towerBricksEl : trayEl;
+        const newWrap = container.querySelector('[data-brick="' + id + '"]');
+        if (newWrap) animateTo(newWrap, startRect, id);
+        else { delete animating[id]; render(); }
+      }
+
+      term.addEventListener('click', e => {
+        const btn = e.target.closest('.lego-brick');
+        if (!btn) return;
+        toggleEquip(btn.dataset.id, btn);
+      });
+      if (contBtn) contBtn.addEventListener('click', () => {
+        const target = document.getElementById('hire-me');
+        if (!target) return;
+        if (window.lenis) { try { window.lenis.scrollTo(target, { offset: -60 }); return; } catch (err) {} }
+        target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+      });
+      if (resetBtn) resetBtn.addEventListener('click', () => {
+        equipped = [];
+        Object.keys(animating).forEach(k => delete animating[k]);
+        render();
+      });
+
+      // Mouse-follow glow on brick faces (desktop pointer, rAF-throttled)
+      let glowTicking = false, glowEvent = null;
+      term.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return;
+        glowEvent = e;
+        if (glowTicking) return;
+        glowTicking = true;
+        requestAnimationFrame(() => {
+          glowTicking = false;
+          if (!glowEvent) return;
+          const face = glowEvent.target.closest && glowEvent.target.closest('.lb-face');
+          if (!face) return;
+          const r = face.getBoundingClientRect();
+          face.style.setProperty('--mx', ((glowEvent.clientX - r.left) / r.width * 100) + '%');
+          face.style.setProperty('--my', ((glowEvent.clientY - r.top) / r.height * 100) + '%');
+        });
+      });
+
+      render();
+    })();
+
+    // ── B2. Tech Stack — Mission Control (rail tabs + animated bars) ──
+    (function initMissionControl() {
+      const LV = {
+        'EXPERT': { w: '95%', cls: 'lv-expert' },
+        'ADVANCED': { w: '80%', cls: 'lv-advanced' },
+        'INTERMEDIATE': { w: '65%', cls: '' }
+      };
+      const SKILLS = [
+        { code: '// 0xFE_CORE', name: 'Frontend Architecture', icon: 'fas fa-layer-group', skills: [
+          ['HTML5 / CSS3', 'EXPERT'], ['JavaScript ES6+', 'EXPERT'], ['Next.js', 'ADVANCED'],
+          ['React', 'ADVANCED'], ['Responsive Design', 'ADVANCED'], ['Three.js', 'INTERMEDIATE'],
+          ['GSAP', 'INTERMEDIATE'], ['SSR / SSG', 'ADVANCED']
+        ]},
+        { code: '// 0xAI_ORCH', name: 'Intelligent Systems', icon: 'fas fa-network-wired', skills: [
+          ['Gen AI', 'EXPERT'], ['Prompt Engineering', 'EXPERT'], ['LLM APIs', 'ADVANCED'],
+          ['Neural Networks', 'ADVANCED'], ['NLP', 'ADVANCED'], ['Python Automation', 'ADVANCED']
+        ]},
+        { code: '// 0xCL_OPS', name: 'Cloud & Enterprise', icon: 'fas fa-cloud', skills: [
+          ['Salesforce Admin', 'ADVANCED'], ['Salesforce Dev', 'ADVANCED'], ['Apex', 'INTERMEDIATE'],
+          ['WordPress', 'ADVANCED'], ['Git / Version Control', 'EXPERT'], ['Vercel', 'ADVANCED'],
+          ['CI / CD', 'INTERMEDIATE'], ['Performance Optimization', 'ADVANCED']
+        ]},
+        { code: '// 0xCD_DATA', name: 'Core Logic & Data', icon: 'fas fa-database', skills: [
+          ['Python', 'EXPERT'], ['Node.js', 'EXPERT'], ['Express', 'ADVANCED'],
+          ['MongoDB', 'ADVANCED'], ['SQL', 'ADVANCED'], ['REST API', 'EXPERT'],
+          ['JWT', 'ADVANCED'], ['C / C++', 'INTERMEDIATE'], ['Linux / CLI', 'ADVANCED'], ['DBMS', 'ADVANCED']
+        ]}
+      ];
+
+      const rail = document.getElementById('mc-rail');
+      const panel = document.getElementById('mc-panel');
+      const rowsEl = document.getElementById('mc-rows');
+      const ghostEl = document.getElementById('mc-ghost');
+      const codeEl = document.getElementById('mc-code');
+      const titleEl = document.getElementById('mc-title');
+      const countEl = document.getElementById('mc-count');
+      const iconEl = document.getElementById('mc-icon');
+      if (!rail || !panel || !rowsEl) return;
+
+      const reducedMC = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const pad2 = n => String(n).padStart(2, '0');
+      const avgW = cat => Math.round(cat.skills.reduce((s, sk) => s + parseInt(LV[sk[1]].w, 10), 0) / cat.skills.length);
+
+      // Header counters from the data itself
+      const totalEl = document.getElementById('mc-total');
+      const expertEl = document.getElementById('mc-expert');
+      if (totalEl) totalEl.textContent = SKILLS.reduce((s, c) => s + c.skills.length, 0);
+      if (expertEl) expertEl.textContent = SKILLS.reduce((s, c) => s + c.skills.filter(sk => sk[1] === 'EXPERT').length, 0);
+
+      let active = -1, switching = false;
+      const railBtns = [];
+
+      function renderRows(i) {
+        const cat = SKILLS[i];
+        if (ghostEl) ghostEl.textContent = cat.code;
+        if (codeEl) codeEl.textContent = cat.code;
+        if (titleEl) titleEl.textContent = cat.name;
+        if (countEl) countEl.textContent = pad2(cat.skills.length) + ' MODULES';
+        if (iconEl) iconEl.className = cat.icon;
+        panel.setAttribute('aria-label', cat.name + ' — ' + cat.skills.length + ' skills');
+        rowsEl.innerHTML = cat.skills.map((sk, si) => {
+          const lv = LV[sk[1]] || LV['ADVANCED'];
+          return '<div class="mc-row" style="--w:' + lv.w + '">' +
+            '<span class="mc-idx">' + pad2(si + 1) + '</span>' +
+            '<span class="mc-name"></span>' +
+            '<span class="mc-bar"><span></span></span>' +
+            '<span class="mc-level ' + lv.cls + '">' + sk[1] + '</span>' +
+            '</div>';
+        }).join('');
+        // Fill names via textContent (data is static, but keep it safe)
+        Array.prototype.forEach.call(rowsEl.children, (row, si) => {
+          row.querySelector('.mc-name').textContent = cat.skills[si][0];
+        });
+        const rows = rowsEl.children;
+        if (reducedMC) {
+          Array.prototype.forEach.call(rows, r => r.classList.add('fill'));
+        } else {
+          requestAnimationFrame(() => {
+            Array.prototype.forEach.call(rows, (r, ri) => {
+              setTimeout(() => r.classList.add('fill'), ri * 55);
+            });
+          });
+        }
+      }
+
+      function select(i, instant) {
+        i = (i + SKILLS.length) % SKILLS.length;
+        if (i === active && !instant) return;
+        active = i;
+        railBtns.forEach((b, bi) => {
+          b.classList.toggle('on', bi === i);
+          b.setAttribute('aria-selected', bi === i ? 'true' : 'false');
+          b.tabIndex = bi === i ? 0 : -1;
+        });
+        if (instant || reducedMC || switching) { renderRows(i); return; }
+        switching = true;
+        panel.classList.add('switching');
+        setTimeout(() => {
+          renderRows(i);
+          panel.classList.remove('switching');
+          switching = false;
+        }, 170);
+      }
+
+      SKILLS.forEach((cat, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mc-railbtn';
+        btn.id = 'mc-tab-' + i;
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', 'false');
+        btn.setAttribute('aria-controls', 'mc-panel');
+        btn.innerHTML =
+          '<span class="mc-r-code"></span>' +
+          '<span class="mc-r-name"></span>' +
+          '<span class="mc-r-meta"><span class="mc-r-count"></span><span class="mc-r-avg"></span></span>' +
+          '<span class="mc-r-bar"><span style="--w:' + avgW(cat) + '%"></span></span>';
+        btn.querySelector('.mc-r-code').textContent = cat.code;
+        btn.querySelector('.mc-r-name').textContent = cat.name;
+        btn.querySelector('.mc-r-count').textContent = pad2(cat.skills.length) + ' MODULES';
+        btn.querySelector('.mc-r-avg').textContent = 'AVG ' + avgW(cat) + '%';
+        btn.addEventListener('click', () => select(i));
+        btn.addEventListener('keydown', e => {
+          let n = null;
+          if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = i + 1;
+          else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = i - 1;
+          else if (e.key === 'Home') n = 0;
+          else if (e.key === 'End') n = SKILLS.length - 1;
+          if (n === null) return;
+          e.preventDefault();
+          select(n);
+          const targetBtn = railBtns[(n + SKILLS.length) % SKILLS.length];
+          if (targetBtn) targetBtn.focus();
+        });
+        rail.appendChild(btn);
+        railBtns[i] = btn;
+      });
+
+      select(0, true);
     })();
 
     // ── C. Active nav section highlight ──
