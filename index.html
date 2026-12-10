@@ -4308,6 +4308,63 @@
       .lego-cursor { animation: none; }
     }
 
+    /* ═══ TECH STACK — Phone layout fixes (≤900px) ═══
+       Tray: true 2-column fit (grid minmax prevents blowout).
+       Mission rail: 2×2 grid so all categories are visible
+       without horizontal scrolling. Names fluid-size to fit. */
+    @media (max-width: 900px) {
+      .lego-body { grid-template-columns: minmax(0, 1fr); }
+      .lego-left { min-width: 0; }
+      .lego-tray .lego-brick-wrap { width: calc(50% - 8px) !important; }
+      .lego-tray .lb-name { font-size: clamp(.6rem, 2.6vw, .75rem) !important; letter-spacing: 0; }
+      .lego-tray .lb-icon { width: 26px; height: 26px; font-size: .8rem; }
+      .lego-tray .lb-inner { padding: 0 .5rem; gap: .45rem; }
+      .lt-title { font-size: .66rem; }
+      .mc-rail {
+        display: grid; grid-template-columns: 1fr 1fr;
+        overflow: visible; flex-direction: unset;
+      }
+      .mc-railbtn { min-width: 0; width: auto; }
+      .mc-railbtn:hover, .mc-railbtn.on { transform: none; }
+      .mc-r-name { white-space: normal; font-size: .92rem; line-height: 1.15; }
+      .mc-r-code { font-size: .58rem; }
+      .mc-r-meta { font-size: .55rem; letter-spacing: 1px; }
+    }
+    @media (max-width: 400px) {
+      .lego-tray .lb-name { font-size: .55rem !important; }
+      .lego-tray .lb-icon { width: 24px; height: 24px; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       FULL-SITE PHONE PASS (≤640px) — desktop/laptop untouched.
+       Section titles fit small screens, footer stacks centered,
+       carousel dots fit one row, terminal inputs use 16px text
+       (prevents iOS focus zoom), CV modal goes near-fullscreen.
+       ═══════════════════════════════════════════════════════════ */
+    @media (max-width: 900px) {
+      .nav-links a { padding: .85rem 1.4rem; }
+    }
+    @media (max-width: 640px) {
+      .s-title {
+        font-size: clamp(2rem, 9.5vw, 2.7rem);
+        line-height: 1.08; letter-spacing: -1.5px;
+      }
+      footer {
+        flex-direction: column; align-items: center; text-align: center;
+        gap: .5rem; padding: 1.7rem 1.2rem;
+      }
+      .ww-dots { gap: 2px; flex-wrap: nowrap; }
+      .ww-dot { width: 20px; height: 20px; }
+      .ww-m-controls { max-width: 100%; padding: 0; }
+      .term-input { font-size: 16px; }
+      .terminal-body { padding: 1.15rem; }
+      #cv-modal .modal-content { width: 94vw; height: 92dvh; }
+      .exp-row { padding-top: 1.8rem; padding-bottom: 1.8rem; }
+    }
+    @media (max-width: 400px) {
+      .s-title { font-size: clamp(1.8rem, 9vw, 2.2rem); }
+    }
+
   </style>
 </head>
 
