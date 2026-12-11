@@ -17,6 +17,7 @@
   <!-- Lenis Smooth Scroll -->
   <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.20/dist/lenis.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Special+Elite&display=swap">
   <style>
     #ish-three-bg {
       position: fixed;
@@ -90,6 +91,7 @@
       color: var(--dark);
       font-family: var(--mono);
       overflow-x: hidden;
+      overflow-x: clip; /* clip (unlike hidden) does not break position: sticky */
       cursor: auto; /* Changed from none - will be overridden on desktop */
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
@@ -171,213 +173,8 @@
 
 
 
-    /* ═══════════════════════════════════════
-   BOOT LOADER SCREEN
-═══════════════════════════════════════ */
-    #boot {
-      position: fixed;
-      inset: 0;
-      z-index: 10000;
-      background: #0d0d0d;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 4rem 10%;
-      overflow: hidden;
-      font-family: var(--mono);
-    }
-
-    .boot-top {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-      margin-bottom: 3rem;
-      opacity: 0;
-      transform: translateY(-20px);
-      animation: fadeUp .6s .2s forwards;
-    }
-
-    .arch-logo {
-      width: 100px;
-      height: 100px;
-      filter: drop-shadow(0 0 10px rgba(23, 147, 209, 0.4));
-    }
-
-    .boot-title {
-      color: #fff;
-      font-size: 1.5rem;
-      font-weight: 800;
-      letter-spacing: -1px;
-    }
-
-    .boot-title span {
-      color: #1793d1;
-      font-weight: 400;
-      font-size: 1rem;
-      margin-left: .5rem;
-      opacity: .7;
-    }
-
-    .boot-lines {
-      display: flex;
-      flex-direction: column;
-      gap: .2rem;
-      min-height: 200px;
-    }
-
-    .boot-line {
-      font-size: .85rem;
-      color: #ccc;
-      display: flex;
-      align-items: center;
-      gap: .8rem;
-      opacity: 0;
-      transform: translateX(-10px);
-    }
-
-    .boot-line.vis {
-      opacity: 1;
-      transform: none;
-      transition: opacity .2s, transform .2s;
-    }
-
-    .boot-line.ok::before {
-      content: '[  OK  ]';
-      color: #55ff55;
-      font-weight: 700;
-      width: 60px;
-      flex-shrink: 0;
-    }
-
-    .boot-line.info::before {
-      content: '::';
-      color: #1793d1;
-      font-weight: 900;
-      width: 15px;
-      flex-shrink: 0;
-    }
-
-    .boot-line.warn::before {
-      content: '[ WARN ]';
-      color: #ffaa00;
-      font-weight: 700;
-      width: 60px;
-      flex-shrink: 0;
-    }
-
-    .boot-bar-wrap {
-      margin-top: 3rem;
-      width: 100%;
-      max-width: 500px;
-      opacity: 0;
-    }
-
-    .boot-bar-wrap.vis {
-      opacity: 1;
-      transition: opacity .4s;
-    }
-
-    .boot-bar-label {
-      font-size: .7rem;
-      color: #1793d1;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: .6rem;
-    }
-
-    .boot-bar-track {
-      height: 2px;
-      background: rgba(255, 255, 255, 0.05);
-      position: relative;
-    }
-
-    .boot-bar-fill {
-      height: 100%;
-      background: #1793d1;
-      width: 0;
-      box-shadow: 0 0 15px #1793d1;
-      transition: width .1s linear;
-      animation: barPulse 1s ease-in-out infinite;
-    }
-
-    .boot-pct {
-      position: absolute;
-      right: 0;
-      top: -20px;
-      color: #1793d1;
-      font-weight: 700;
-      font-size: .7rem;
-    }
-
-    /* tty login */
-    .boot-login {
-      margin-top: 2rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-      padding-top: 2rem;
-      width: 100%;
-      max-width: 500px;
-      display: none;
-    }
-
-    .login-prompt {
-      color: #fff;
-      font-size: .9rem;
-      margin-bottom: .5rem;
-    }
-
-    .login-prompt span {
-      color: #1793d1;
-    }
-
-    .login-cmd {
-      color: #fff;
-      font-size: .9rem;
-    }
-
-    .login-cursor {
-      display: inline-block;
-      width: 8px;
-      height: 16px;
-      background: #fff;
-      margin-left: 2px;
-      animation: cursorBlink 1s step-end infinite;
-    }
-
-    @keyframes cursorBlink {
-      50% {
-        opacity: 0;
-      }
-    }
-
-    #boot.done {
-      animation: bootExit .8s cubic-bezier(.76, 0, .24, 1) forwards;
-      pointer-events: none;
-    }
-
-    @keyframes bootExit {
-      0% {
-        transform: scale(1);
-        opacity: 1;
-      }
-
-      100% {
-        transform: scale(1.08);
-        opacity: 0;
-      }
-    }
-
-    @keyframes barPulse {
-
-      0%,
-      100% {
-        opacity: 1;
-      }
-
-      50% {
-        opacity: 0.6;
-      }
-    }
+    /* Boot loader removed — the Inkwell comic is now the opening experience. */
+    @keyframes cursorBlink { 50% { opacity: 0; } }
 
     /* ═══════════════════════════════════════
    NOISE TEXTURE OVERLAY
@@ -2423,26 +2220,6 @@
         opacity: 0.05;
       }
 
-      /* Boot loader mobile */
-      .boot-top {
-        flex-direction: column;
-        gap: 1rem;
-        align-items: flex-start;
-      }
-
-      .arch-logo {
-        width: 60px;
-        height: 60px;
-      }
-
-      .boot-title {
-        font-size: 1.2rem;
-      }
-
-      .boot-line {
-        font-size: 0.7rem;
-      }
-
       /* Hero section mobile */
       .hero-title {
         font-size: 1.8rem;
@@ -4380,6 +4157,64 @@
       .term-text { margin-top: .15rem; }
     }
 
+    /* ═══════════════════════════════════════════════════════════
+       HERO 2 — Inkwell Scroll Comic (vanilla port)
+       Page-scroll driven sticky stage (no internal scroller, so
+       the page never gets trapped). Portfolio palette:
+       cream paper, deep-brown ink, orange spot colour.
+       ═══════════════════════════════════════════════════════════ */
+    .isc-sec { position: relative; }
+    .isc-root {
+      position: relative; width: 100%;
+      background: transparent; color: var(--isc-ink);
+      font-family: var(--isc-type);
+      --isc-paper: #f7ead2; --isc-ink: #1a1209; --isc-ochre: #ff6a00;
+      --isc-red: #ff6a00; --isc-cream: #fff3e0; --isc-ink-ui: #1a1209;
+      --isc-serif: "IM Fell English", "Iowan Old Style", Georgia, serif;
+      --isc-type: "Special Elite", "Courier New", Courier, monospace;
+      --isc-g: 32px;
+      --isc-h: min(calc(100svh - 112px), 800px);
+    }
+    .isc-root *, .isc-root *::before, .isc-root *::after { box-sizing: border-box; }
+    .isc-track { position: relative; width: 100%; height: calc(var(--isc-h) * 6.5); }
+    .isc-stage { position: sticky; top: 112px; width: 100%; height: var(--isc-h); overflow: hidden; perspective: 1400px; background: transparent; }
+    .isc-grain { position: absolute; inset: 0; pointer-events: none; opacity: .5; background-image: radial-gradient(rgba(60,40,10,.06) 1px, transparent 1px); background-size: 3px 3px; }
+    .isc-nav { position: absolute; left: 0; right: 0; top: 0; height: 64px; display: flex; align-items: center; justify-content: flex-end; gap: 18px; padding: 0 var(--isc-g); z-index: 60; }
+    .isc-ch { font-size: 12px; letter-spacing: .08em; color: var(--isc-ink-ui); opacity: .7; transition: color .5s; }
+    .isc-cta { display: inline-flex; align-items: center; gap: 10px; height: 38px; padding: 0 18px; border: 1.5px solid var(--isc-ink); background: var(--isc-ink); color: var(--isc-paper); font-family: var(--isc-type); font-size: 14px; text-decoration: none; border-radius: 2px; box-shadow: 3px 3px 0 rgba(26,18,9,.25); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s cubic-bezier(.2,.8,.2,1); }
+    .isc-cta:hover, .isc-cta:focus-visible { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 rgba(26,18,9,.3); }
+    .isc-cta:focus-visible { outline: 2px solid var(--isc-ochre); outline-offset: 3px; }
+    .isc-panel { position: absolute; left: 0; top: 0; transform-origin: 50% 0%; }
+    .isc-frame { position: absolute; inset: 0; overflow: hidden; background: var(--isc-ink); border: 2.5px solid var(--isc-ink); box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 18px 40px -24px rgba(40,25,5,.35); }
+    .isc-cam { position: absolute; left: 0; top: 0; }
+    .isc-img { position: absolute; display: block; max-width: none; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+    .isc-inset { position: absolute; left: 0; top: 0; overflow: hidden; background: var(--isc-paper); border: 2.5px solid var(--isc-ink); box-shadow: 6px 6px 0 rgba(26,18,9,.18); z-index: 4; }
+    .isc-cap { position: absolute; left: 0; top: 0; z-index: 6; display: grid; margin: 0; padding: 9px 12px 10px; background: var(--isc-cream); border: 1.5px solid var(--isc-ink); color: var(--isc-ink); font-size: var(--isc-cap-fs, 14px); line-height: 1.45; box-shadow: 3px 3px 0 rgba(26,18,9,.15); }
+    .isc-cap > span { grid-area: 1 / 1; }
+    .isc-cap .isc-ghost { visibility: hidden; }
+    .isc-caret { display: inline-block; width: .55em; height: 1em; margin-left: 1px; vertical-align: -.12em; background: var(--isc-ink); animation: isc-blink .9s steps(1) infinite; }
+    @keyframes isc-blink { 50% { opacity: 0; } }
+    .isc-title { position: absolute; left: 0; top: 0; z-index: 5; margin: 0; font-family: var(--isc-serif); font-style: italic; font-weight: 400; line-height: .9; letter-spacing: -.01em; color: var(--isc-cream); white-space: nowrap; }
+    .isc-title-ch { display: inline-block; }
+    .isc-disc { position: absolute; left: 0; top: 0; border-radius: 50%; background: var(--isc-red); z-index: 40; pointer-events: none; }
+    .isc-outro { position: absolute; left: 0; right: 0; z-index: 50; margin: 0; padding: 0 var(--isc-g); text-align: center; color: var(--isc-cream); }
+    .isc-outro-t { display: block; font-family: var(--isc-serif); font-style: italic; font-weight: 400; line-height: 1.02; letter-spacing: -.015em; text-shadow: 0 2px 0 rgba(26,18,9,.28); }
+    .isc-outro-s { display: inline-block; margin-top: 18px; font-family: var(--isc-type); font-size: 14px; letter-spacing: .06em; background: rgba(26,18,9,.24); border: 1px solid rgba(255,243,224,.35); padding: .45rem 1.05rem; border-radius: 999px; }
+    .isc-outro-orn { display: block; font-size: 15px; letter-spacing: .9em; text-indent: .9em; color: var(--isc-cream); opacity: .85; margin-bottom: 14px; }
+    .isc-outro-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; min-height: 46px; padding: .8rem 1.7rem; background: var(--isc-cream); color: var(--isc-ink); border: 1.5px solid var(--isc-ink); border-radius: 3px; box-shadow: 4px 4px 0 rgba(26,18,9,.45); font-family: var(--isc-type); font-size: 14px; font-weight: 700; letter-spacing: .08em; text-decoration: none; transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s; }
+    .isc-outro-cta:hover, .isc-outro-cta:focus-visible { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 rgba(26,18,9,.5); }
+    .isc-outro-cta:focus-visible { outline: 2px solid var(--isc-cream); outline-offset: 3px; }
+    .isc-hint { position: absolute; left: 50%; bottom: 14px; z-index: 30; transform: translateX(-50%); font-size: 12px; letter-spacing: .08em; color: var(--isc-ink); opacity: .6; }
+    .isc-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 640px) {
+      .isc-root { --isc-h: min(calc(100svh - 112px), 720px); --isc-g: 16px; }
+      .isc-nav { height: 56px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .isc-caret { animation: none; }
+      .isc-cta { transition: none; }
+    }
+
   </style>
 </head>
 
@@ -4399,39 +4234,69 @@
   <div class="bg-orb"></div>
   <div class="bg-ghost">ISH</div>
 
-  <!-- ═══ BOOT LOADER ═══ -->
-  <div id="boot">
-    <div class="boot-top">
-      <!-- Accurate Arch-inspired Logo -->
-      <svg class="arch-logo" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#1793d1"
-        stroke-width="1.5">
-        <path d="M16 4L4 28H28L16 4Z" />
-        <path d="M16 8L22 22H10L16 8Z" fill="#1793d1" fill-opacity="0.2" />
-        <circle cx="16" cy="18" r="2" fill="#1793d1" />
-      </svg>
-      <div class="boot-title">ISH.OS<span>(5.15.0-arch1-1)</span></div>
-    </div>
+  <!-- ── HERO 1 / INKWELL SCROLL COMIC ── -->
+  <section id="hero2" class="isc-sec" aria-label="How Ish Kumar works — a short inked story">
+    <h2 class="isc-sr">How I work — a short inked story</h2>
+    <div class="isc-root" id="isc-root">
+      <div class="isc-track" id="isc-track">
+        <div class="isc-stage" id="isc-stage">
+          <div class="isc-grain" aria-hidden="true"></div>
 
-    <div class="boot-lines" id="boot-lines"></div>
+          <div class="isc-panel" id="isc-a" role="img" aria-label="Panel one: a cloaked traveller walks across a cracked plain under a black sky">
+            <div class="isc-frame">
+              <div class="isc-cam">
+                <img class="isc-img" src="https://kedhar-components.pages.dev/inkwell-scroll-comic/panel-walk.webp" alt="" loading="eager" decoding="async" style="max-width:none;left:0;top:0">
+              </div>
+              <h2 class="isc-title" aria-label="Ish Kumar"><span class="isc-title-ch" aria-hidden="true" style="opacity:0">I</span><span class="isc-title-ch" aria-hidden="true" style="opacity:0">s</span><span class="isc-title-ch" aria-hidden="true" style="opacity:0">h</span><span class="isc-title-ch" aria-hidden="true" style="opacity:0">&nbsp;</span><span class="isc-title-ch" aria-hidden="true" style="opacity:0">K</span><span class="isc-title-ch" aria-hidden="true" style="opacity:0">u</span><span class="isc-title-ch" aria-hidden="true" style="opacity:0">m</span><span class="isc-title-ch" aria-hidden="true" style="opacity:0">a</span><span class="isc-title-ch" aria-hidden="true" style="opacity:0">r</span></h2>
+            </div>
+            <div class="isc-inset" data-isc-hand style="visibility:hidden">
+              <img class="isc-img" src="https://kedhar-components.pages.dev/inkwell-scroll-comic/inset-hand.webp" alt="" loading="lazy" decoding="async" style="max-width:none;left:0;top:0">
+            </div>
+              <p class="isc-cap" data-cap="0" style="visibility:hidden"><span class="isc-sr">Chapter I. I am Ish Kumar, a full-stack developer.</span><span class="isc-ghost" aria-hidden="true">Chapter I. I am Ish Kumar, a full-stack developer.</span><span aria-hidden="true"><span class="isc-typed"></span><i class="isc-caret"></i></span></p>
+              <p class="isc-cap" data-cap="1" style="visibility:hidden"><span class="isc-sr">I turn ideas into creative products — websites, apps and AI tools people actually use.</span><span class="isc-ghost" aria-hidden="true">I turn ideas into creative products — websites, apps and AI tools people actually use.</span><span aria-hidden="true"><span class="isc-typed"></span><i class="isc-caret"></i></span></p>
+          </div>
 
-    <div class="boot-bar-wrap" id="boot-bar-wrap">
-      <div class="boot-bar-label">Loading Core Modules</div>
-      <div class="boot-bar-track">
-        <div class="boot-bar-fill" id="bfill"></div>
-        <div class="boot-pct" id="bpct">0%</div>
+          <div class="isc-panel" id="isc-b" role="img" aria-label="Panel two: the traveller looks up as the idea arrives" style="visibility:hidden;z-index:8">
+            <div class="isc-frame" style="background:transparent">
+              <div class="isc-cam">
+                <img class="isc-img" src="https://kedhar-components.pages.dev/inkwell-scroll-comic/panel-face.webp" alt="" loading="lazy" decoding="async" style="max-width:none;left:0;top:0">
+              </div>
+            </div>
+              <p class="isc-cap" data-cap="2" style="visibility:hidden"><span class="isc-sr">Every project starts as a rough idea, a brief, a deadline, or a problem to solve.</span><span class="isc-ghost" aria-hidden="true">Every project starts as a rough idea, a brief, a deadline, or a problem to solve.</span><span aria-hidden="true"><span class="isc-typed"></span><i class="isc-caret"></i></span></p>
+              <p class="isc-cap" data-cap="3" style="visibility:hidden"><span class="isc-sr">I design and build the full product — front-end, back-end and AI, start to finish.</span><span class="isc-ghost" aria-hidden="true">I design and build the full product — front-end, back-end and AI, start to finish.</span><span aria-hidden="true"><span class="isc-typed"></span><i class="isc-caret"></i></span></p>
+          </div>
+
+          <div class="isc-panel" id="isc-c" role="img" aria-label="Panel three: the traveller climbs stone steps toward a monolith with a red disc, under a full moon" style="visibility:hidden;z-index:9">
+            <div class="isc-frame">
+              <div class="isc-cam">
+                <img class="isc-img" data-isc-moon src="https://kedhar-components.pages.dev/inkwell-scroll-comic/moon.webp" alt="" loading="lazy" decoding="async" style="max-width:none;left:0;top:0">
+                <img class="isc-img" data-isc-steps src="https://kedhar-components.pages.dev/inkwell-scroll-comic/panel-steps.webp" alt="" loading="lazy" decoding="async" style="max-width:none;left:0;top:0">
+              </div>
+            </div>
+            <div class="isc-inset" data-isc-boot style="visibility:hidden">
+              <img class="isc-img" src="https://kedhar-components.pages.dev/inkwell-scroll-comic/inset-boot.webp" alt="" loading="lazy" decoding="async" style="max-width:none;left:0;top:0">
+            </div>
+              <p class="isc-cap" data-cap="4" style="visibility:hidden"><span class="isc-sr">Step by step, the work gets made. Mostly at night.</span><span class="isc-ghost" aria-hidden="true">Step by step, the work gets made. Mostly at night.</span><span aria-hidden="true"><span class="isc-typed"></span><i class="isc-caret"></i></span></p>
+              <p class="isc-cap" data-cap="5" style="visibility:hidden"><span class="isc-sr">Until one small orange dot of an idea is all you can see.</span><span class="isc-ghost" aria-hidden="true">Until one small orange dot of an idea is all you can see.</span><span aria-hidden="true"><span class="isc-typed"></span><i class="isc-caret"></i></span></p>
+          </div>
+
+          <div class="isc-disc" id="isc-disc" style="visibility:hidden" aria-hidden="true"></div>
+          <div class="isc-outro" id="isc-outro" style="visibility:hidden">
+            <span class="isc-outro-orn" aria-hidden="true">&#10022; &#10022; &#10022;</span>
+            <span class="isc-outro-t">The next chapter starts with a hello.</span>
+            <span class="isc-outro-s">Ish Kumar &middot; design and engineering</span>
+            <span style="display:block"><a class="isc-outro-cta" href="#hire-me">Hire Me &#8599;</a></span>
+          </div>
+
+          <nav class="isc-nav" aria-label="Story">
+            <span class="isc-ch" id="isc-ch">Ch. I / III</span>
+            <a class="isc-cta" href="#hire-me">Hire Me</a>
+          </nav>
+          <span class="isc-hint" id="isc-hint" aria-hidden="true" style="opacity:0">scroll to read</span>
+        </div>
       </div>
     </div>
-
-    <div class="boot-login" id="boot-login">
-      <div class="login-prompt"><span>Arch Linux 5.15.0-arch1-1 (tty1)</span></div>
-      <div class="login-prompt" style="margin-top:1rem">safe-space login: ish</div>
-      <div class="login-prompt">Password: **********</div>
-      <div class="login-prompt" style="margin:1rem 0; color:#55ff55">Welcome to ISH Portfolio OS!</div>
-      <div class="login-cmd">
-        [ish@safe-space ~]$ <span id="boot-cmd"></span><span class="login-cursor"></span>
-      </div>
-    </div>
-  </div>
+  </section>
 
   <!-- ═══ MAIN ═══ -->
   <main id="hero">
@@ -4622,8 +4487,6 @@
       <div class="bottom-right">MCA · KUK 2025–27</div>
     </div>
   </main>
-
-
 
   <!-- ── MARQUEE ── -->
   <div class="marquee-wrap">
@@ -5208,83 +5071,6 @@
         });
       };
       window.addEventListener('scroll', window.__scrollFlush, { passive: true });
-    })();
-
-    // 1. BOOT SEQUENCE
-    (function initBoot() {
-      const boot = document.getElementById('boot');
-      const linesWrap = document.getElementById('boot-lines');
-      const barFill = document.getElementById('bfill');
-      const barWrap = document.getElementById('boot-bar-wrap');
-      const pctText = document.getElementById('bpct');
-      const login = document.getElementById('boot-login');
-      const cmd = document.getElementById('boot-cmd');
-
-      if (!boot) return;
-
-      const BOOT_LOGS = [
-        { text: "Loading Arch Linux kernel...", type: "info" },
-        { text: "Mounting local filesystems...", type: "ok" },
-        { text: "Initializing cryptographic link...", type: "info" },
-        { text: "Verifying user identity: ISH", type: "ok" },
-        { text: "Bypassing network restrictions...", type: "info" },
-        { text: "Securing TTY entry point...", type: "ok" },
-        { text: "Loading interactive workspace...", type: "info" },
-        { text: "frontend.init: React / Three.js / GSAP", type: "ok" },
-        { text: "backend.link: REST / GraphQL / Socket", type: "ok" },
-        { text: "All systems nominal.", type: "ok" }
-      ];
-
-      let lineIndex = 0;
-      function addLine() {
-        if (lineIndex < BOOT_LOGS.length) {
-          const log = BOOT_LOGS[lineIndex];
-          const span = document.createElement('div');
-          span.className = `boot-line ${log.type}`;
-          span.textContent = log.text;
-          if (linesWrap) linesWrap.appendChild(span);
-
-          setTimeout(() => span.classList.add('vis'), 10);
-
-          const p = Math.round(((lineIndex + 1) / BOOT_LOGS.length) * 100);
-          if (barFill) barFill.style.width = p + '%';
-          if (pctText) pctText.textContent = p + '%';
-
-          lineIndex++;
-          setTimeout(addLine, 80 + Math.random() * 100);
-        } else {
-          setTimeout(() => {
-            if (barWrap) barWrap.style.display = 'none';
-            if (login) login.style.display = 'block';
-            setTimeout(typeCmd, 300);
-          }, 400);
-        }
-      }
-
-      const CMD_TEXT = "spawn portfolio --safe-mode";
-      let ci = 0;
-      function typeCmd() {
-        if (ci < CMD_TEXT.length) {
-          if (cmd) cmd.textContent += CMD_TEXT[ci++];
-          setTimeout(typeCmd, 30 + Math.random() * 30);
-        } else {
-          setTimeout(finish, 600);
-        }
-      }
-
-      function finish() {
-        boot.classList.add('done');
-        window.scrollTo(0, 0);
-        if (window.lenis) {
-          try { window.lenis.scrollTo(0, { immediate: true }); window.lenis.start(); } catch (e) {}
-        }
-        setTimeout(() => { boot.style.display = 'none'; }, 900);
-      }
-
-      if (linesWrap) {
-        if (barWrap) barWrap.classList.add('vis');
-        setTimeout(addLine, 800);
-      }
     })();
 
     // 2. CUSTOM CURSOR — desktop only, self-stopping rAF, delegated hover
@@ -6127,11 +5913,6 @@
       });
 
       window.lenis = lenis;
-
-      // Freeze page scroll while the boot loader is showing
-      if (document.getElementById('boot') && document.getElementById('boot').style.display !== 'none') {
-        lenis.stop();
-      }
 
       let rafId = null;
       function raf(time) {
@@ -7115,6 +6896,308 @@
       });
 
       select(0, true);
+    })();
+
+    // ── B4. Inkwell Scroll Comic — page-scroll driven (vanilla port) ──
+    (function initInkwellComic() {
+      const root = document.getElementById('isc-root');
+      const track = document.getElementById('isc-track');
+      const stage = document.getElementById('isc-stage');
+      if (!root || !track || !stage) return;
+
+      const CAPTIONS = [
+        "Chapter I. I am Ish Kumar, a full-stack developer.",
+        "I turn ideas into creative products — websites, apps and AI tools people actually use.",
+        "Every project starts as a rough idea, a brief, a deadline, or a problem to solve.",
+        "I design and build the full product — front-end, back-end and AI, start to finish.",
+        "Step by step, the work gets made. Mostly at night.",
+        "Until one small orange dot of an idea is all you can see."
+      ];
+      const INK = '#1a1209', CREAM = '#fff3e0';
+      const WALK = { w: 1536, h: 1024, fx: 0.52, fy: 0.72 };
+      const FACE = { w: 1024, h: 1536, fx: 0.6, fy: 0.34 };
+      const STEPS = { w: 1536, h: 1024, fx: 0.5, fy: 0.62 };
+      const MOON = { x: 596 / 1536, y: 19 / 1024, s: 341 / 1536 };
+      const DISC = { x: 765.3 / 1536, y: 440.8 / 1024, r: 56 / 1536 };
+      const B = {
+        pullBack: [0, 0.1],
+        cap: [[0, 0.05], [0.19, 0.25], [0.42, 0.47], [0.47, 0.53], [0.68, 0.73], [0.75, 0.8]],
+        handIn: [0.07, 0.13], faceIn: [0.14, 0.2], aOut: [0.28, 0.38], faceGrow: [0.3, 0.42],
+        bOut: [0.55, 0.61], cIn: [0.6, 0.68], moonRise: [0.61, 0.74], bootIn: [0.71, 0.77],
+        push: [0.8, 0.93], flood: [0.88, 0.95], outro: [0.94, 0.995]
+      };
+      const clamp = (v, a, b) => { a = a === undefined ? 0 : a; b = b === undefined ? 1 : b; return Math.min(b, Math.max(a, v)); };
+      const span = (p, a, b) => clamp((p - a) / (b - a));
+      const easeOut = t => 1 - Math.pow(1 - t, 3);
+      const easeInOut = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const damp = (dt, tau) => 1 - Math.exp(-dt / tau);
+      function cover(iw, ih, fw, fh, z, fx, fy) {
+        const s = Math.max(fw / iw, fh / ih) * z;
+        const w = iw * s, h = ih * s;
+        return { x: clamp(fw / 2 - fx * w, fw - w, 0), y: clamp(fh / 2 - fy * h, fh - h, 0), w: w, h: h };
+      }
+
+      const pA = document.getElementById('isc-a'), pB = document.getElementById('isc-b'), pC = document.getElementById('isc-c');
+      const disc = document.getElementById('isc-disc'), outroEl = document.getElementById('isc-outro');
+      const chEl = document.getElementById('isc-ch'), hintEl = document.getElementById('isc-hint');
+      const capEls = Array.prototype.slice.call(stage.querySelectorAll('.isc-cap'));
+      const typedEls = Array.prototype.slice.call(stage.querySelectorAll('.isc-typed'));
+      if (!pA || !pB || !pC || !disc || !outroEl) return;
+      const q = (el, s) => el.querySelector(s);
+      const aCam = q(pA, '.isc-cam'), bCam = q(pB, '.isc-cam'), cCam = q(pC, '.isc-cam');
+      const aImg = q(pA, '.isc-img'), bImg = q(pB, '.isc-img');
+      const cImg = q(pC, '[data-isc-steps]'), moon = q(pC, '[data-isc-moon]');
+      const title = q(pA, '.isc-title');
+      const titleChars = Array.prototype.slice.call(title.querySelectorAll('.isc-title-ch'));
+      const hand = q(pA, '[data-isc-hand]'), boot = q(pC, '[data-isc-boot]');
+      const handImg = q(hand, 'img'), bootImg = q(boot, 'img');
+
+      const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let still = mq.matches;
+      const onMq = e => { still = e.matches; };
+      if (mq.addEventListener) mq.addEventListener('change', onMq);
+
+      let W = 0, H = 0, G = 32, portrait = false;
+      let wide = { x: 0, y: 0, w: 0, h: 0 }, tall = { x: 0, y: 0, w: 0, h: 0 };
+      let insetW = 0;
+
+      function capPlace() {
+        const narrowB = W < tall.w + 2 * 280 + G * 2;
+        return [
+          { p: pA, l: null, t: 0.06, r: 0.04, b: null, mw: portrait ? 0.6 : 0.36 },
+          { p: pA, l: portrait ? 0.08 : 0.3, t: null, r: null, b: 0.06, mw: portrait ? 0.62 : 0.34 },
+          narrowB ? { p: pB, l: 0.05, t: 0.05, r: null, b: null, mw: 0.7 } : { p: pB, l: -0.04, t: 0.22, r: null, b: null, mw: 0.5, outside: 'left' },
+          narrowB ? { p: pB, l: null, t: null, r: 0.05, b: 0.05, mw: 0.8 } : { p: pB, l: null, t: null, r: -0.04, b: 0.16, mw: 0.62, outside: 'right' },
+          { p: pC, l: 0.04, t: 0.06, r: null, b: null, mw: portrait ? 0.5 : 0.28 },
+          { p: pC, l: 0.04, t: null, r: null, b: 0.06, mw: portrait ? 0.5 : 0.3 }
+        ];
+      }
+      function placeCaps() {
+        const pl = capPlace();
+        capEls.forEach((el, i) => {
+          const c = pl[i];
+          if (!el || !c) return;
+          const pw = c.p === pB ? tall.w : wide.w, ph = c.p === pB ? tall.h : wide.h;
+          const mw = c.outside ? Math.min(300, (W - tall.w) / 2 - G - 12) : pw * c.mw;
+          el.style.maxWidth = Math.max(150, mw) + 'px';
+          el.style.width = 'max-content';
+          const bw = el.offsetWidth, bh = el.offsetHeight;
+          let x, y;
+          if (c.outside === 'left') x = -bw - 22;
+          else if (c.outside === 'right') x = pw + 22;
+          else x = c.l !== null ? c.l * pw : pw - (c.r || 0) * pw - bw;
+          if (c.t !== null) y = c.t * ph;
+          else y = ph - (c.b || 0) * ph - bh;
+          if (i === 0 && portrait) {
+            const fs = parseFloat(title.style.fontSize) || 60;
+            x = pw * 0.05;
+            y = ph * 0.06 + fs * 0.08 + fs * 1.0 + 10;
+          }
+          el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+        });
+      }
+
+      function layout() {
+        const r = stage.getBoundingClientRect();
+        W = r.width; H = r.height;
+        if (!W || !H) return;
+        G = W < 640 ? 16 : 32;
+        portrait = W < H * 0.9;
+        root.style.setProperty('--isc-g', G + 'px');
+        track.style.height = (H * 6.5) + 'px';
+        const top = 64, bottom = W < 640 ? 44 : 40;
+        const aw = W - G * 2, ah = H - top - bottom;
+        let fw = Math.min(aw, ah * 1.5), fh = fw / 1.5;
+        if (portrait) { fw = aw; fh = Math.min(ah, fw * 1.3); }
+        wide = { x: (W - fw) / 2, y: top + (ah - fh) / 2, w: fw, h: fh };
+        let tw = Math.min(aw, ah * 0.72), th = tw / 0.72;
+        if (portrait) { tw = aw; th = Math.min(ah, tw * 1.35); }
+        tall = { x: (W - tw) / 2, y: top + (ah - th) / 2, w: tw, h: th };
+        insetW = Math.max(92, Math.min(wide.w * (portrait ? 0.3 : 0.2), 230));
+        root.style.setProperty('--isc-cap-fs', (W < 640 ? 12 : W < 1100 ? 13 : 14) + 'px');
+        [pA, pC].forEach(P => { P.style.width = wide.w + 'px'; P.style.height = wide.h + 'px'; });
+        [[hand, handImg], [boot, bootImg]].forEach(pair => {
+          pair[0].style.width = insetW + 'px';
+          pair[0].style.height = (insetW * 1.035) + 'px';
+          pair[1].style.width = '100%';
+          pair[1].style.height = '100%';
+          pair[1].style.objectFit = 'cover';
+        });
+        // Measure via canvas, not DOM: rect reads right after a font-size
+        // change can return the previous frame's layout in some engines,
+        // which made the mobile title overflow its panel.
+        const measCtx = layout._mctx || (layout._mctx = document.createElement('canvas').getContext('2d'));
+        measCtx.font = 'italic 400 100px "IM Fell English", "Iowan Old Style", Georgia, serif';
+        const tw0 = measCtx.measureText('Ish Kumar').width || 300;
+        title.style.fontSize = Math.min((wide.w * (portrait ? 0.78 : 0.5) * 100) / tw0, wide.h * 0.3) + 'px';
+        const ts = parseFloat(title.style.fontSize);
+        title.style.transform = 'translate3d(' + (wide.w * 0.05).toFixed(1) + 'px,' + (wide.h * 0.06 + ts * 0.08).toFixed(1) + 'px,0)';
+        outroEl.style.top = (H * 0.30) + 'px';
+        const ot = q(outroEl, '.isc-outro-t');
+        if (ot) ot.style.fontSize = Math.min(W * (portrait ? 0.1 : 0.062), H * 0.11) + 'px';
+        placeCaps();
+      }
+
+      const ro = new ResizeObserver(layout);
+      ro.observe(stage);
+      layout();
+      if (document.fonts) {
+        document.fonts.ready.then(layout);
+        if (document.fonts.load) {
+          document.fonts.load('italic 100px "IM Fell English"').then(layout).catch(() => {});
+          document.fonts.load('20px "Special Elite"').then(layout).catch(() => {});
+        }
+      }
+
+      let target = 0, p = 0, t0 = null, last = performance.now(), raf = 0, running = false;
+      function onScroll() {
+        const range = track.offsetHeight - stage.clientHeight - 112;
+        const y = 112 - track.getBoundingClientRect().top;
+        target = range > 0 ? clamp(y / range) : 0;
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      function cam(camEl, img, I, fw, fh, z, fx, fy) {
+        const c = cover(I.w, I.h, fw, fh, z, fx, fy);
+        camEl.style.width = c.w + 'px';
+        camEl.style.height = c.h + 'px';
+        camEl.style.transform = 'translate3d(' + c.x.toFixed(2) + 'px,' + c.y.toFixed(2) + 'px,0)';
+        img.style.width = c.w + 'px';
+        img.style.height = c.h + 'px';
+        return c;
+      }
+      function place(el, x, y, extra) {
+        el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)' + (extra || '');
+      }
+
+      function frame(now) {
+        if (!running) return;
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        p = still ? target : p + (target - p) * damp(dt, 0.18);
+        const intro = still ? 1 : (t0 === null ? 0 : clamp((now - t0) / 1000 / 2.2));
+
+        const open = easeOut(span(intro, 0.02, 0.4));
+        const aOut = easeInOut(span(p, B.aOut[0], B.aOut[1]));
+        pA.style.clipPath = open < 1 ? 'inset(0 0 ' + ((1 - open) * 100).toFixed(2) + '% 0)' : '';
+        place(pA, wide.x, wide.y - aOut * (wide.y + wide.h + 40), ' rotateX(' + (aOut * 32).toFixed(2) + 'deg)');
+        pA.style.visibility = aOut >= 1 ? 'hidden' : 'visible';
+        const zA = lerp(1.3, 1.12, easeOut(span(intro, 0.05, 0.9))) - 0.12 * easeInOut(span(p, B.pullBack[0], B.pullBack[1])) + 0.06 * span(p, B.pullBack[1], B.aOut[1]);
+        cam(aCam, aImg, WALK, wide.w, wide.h, zA, WALK.fx, WALK.fy);
+        titleChars.forEach((ch, i) => {
+          const k = easeOut(span(intro, 0.3 + i * 0.05, 0.6 + i * 0.05));
+          ch.style.opacity = String(k);
+          ch.style.transform = 'translate3d(0,' + ((1 - k) * 0.25).toFixed(3) + 'em,0)';
+        });
+        const handK = easeOut(span(p, B.handIn[0], B.handIn[1]));
+        place(hand, -Math.min(insetW * 0.22, wide.x - 8) - (1 - handK) * (wide.x + insetW * 1.2), wide.h * 0.5, ' rotate(' + ((1 - handK) * -10 - 2).toFixed(2) + 'deg)');
+        hand.style.visibility = handK > 0 ? 'visible' : 'hidden';
+
+        const faceK = easeOut(span(p, B.faceIn[0], B.faceIn[1]));
+        const grow = easeInOut(span(p, B.faceGrow[0], B.faceGrow[1]));
+        const bOut = easeInOut(span(p, B.bOut[0], B.bOut[1]));
+        const iw = insetW * 1.05, ih = iw * 1.25;
+        const ix = wide.x + wide.w - iw + Math.min(iw * 0.22, W - wide.x - wide.w - 8) + (1 - faceK) * (W - wide.x - wide.w + iw * 1.2);
+        const iy = wide.y + wide.h * 0.36;
+        const bx = lerp(ix, tall.x, grow), by = lerp(iy, tall.y, grow) - bOut * (tall.y + tall.h + 40);
+        const bw = lerp(iw, tall.w, grow), bh = lerp(ih, tall.h, grow);
+        pB.style.width = bw + 'px';
+        pB.style.height = bh + 'px';
+        place(pB, bx, by, ' rotate(' + ((1 - grow) * 3).toFixed(2) + 'deg) rotateX(' + (bOut * 28).toFixed(2) + 'deg)');
+        pB.style.visibility = faceK > 0 && bOut < 1 ? 'visible' : 'hidden';
+        const zB = lerp(2.1, 1.0, grow) + 0.05 * span(p, B.faceGrow[1], B.bOut[0]);
+        cam(bCam, bImg, FACE, bw, bh, zB, lerp(0.62, FACE.fx, grow), lerp(0.3, FACE.fy, grow));
+
+        const cIn = easeOut(span(p, B.cIn[0], B.cIn[1]));
+        const pushT = span(p, B.push[0], B.push[1]);
+        const push = pushT * pushT;
+        const aim = easeInOut(pushT);
+        place(pC, wide.x, wide.y + (1 - cIn) * (H - wide.y + 40), ' rotateX(' + ((1 - cIn) * -18).toFixed(2) + 'deg)');
+        pC.style.visibility = cIn > 0 ? 'visible' : 'hidden';
+        const zC = 1.0 + 1.6 * push;
+        const cc = cam(cCam, cImg, STEPS, wide.w, wide.h, zC, lerp(STEPS.fx, DISC.x, aim), lerp(STEPS.fy, DISC.y, aim));
+        const blur = span(pushT, 0.25, 1) * 9;
+        cImg.style.filter = blur > 0.05 ? 'blur(' + blur.toFixed(2) + 'px)' : '';
+        moon.style.filter = cImg.style.filter;
+        const rise = easeOut(span(p, B.moonRise[0], B.moonRise[1]));
+        moon.style.width = (cc.w * MOON.s) + 'px';
+        moon.style.height = (cc.w * MOON.s) + 'px';
+        place(moon, cc.w * MOON.x, cc.h * MOON.y + (1 - rise) * cc.h * 0.62);
+        const bootK = easeOut(span(p, B.bootIn[0], B.bootIn[1]));
+        place(boot, wide.w - insetW + Math.min(insetW * 0.22, W - wide.x - wide.w - 8) + (1 - bootK) * (W - wide.x - wide.w + insetW * 1.3), wide.h * 0.44, ' rotate(' + ((1 - bootK) * 10 + 2).toFixed(2) + 'deg)');
+        boot.style.visibility = bootK > 0 ? 'visible' : 'hidden';
+
+        const flood = easeInOut(span(p, B.flood[0], B.flood[1]));
+        if (cIn >= 1 && p >= B.flood[0]) {
+          const cx = wide.x + cc.x + DISC.x * cc.w, cy = wide.y + cc.y + DISC.y * cc.h;
+          const r0 = DISC.r * cc.w;
+          const far = Math.max(Math.hypot(cx, cy), Math.hypot(W - cx, cy), Math.hypot(cx, H - cy), Math.hypot(W - cx, H - cy)) + 4;
+          const r = lerp(r0, far, flood);
+          disc.style.width = (r * 2) + 'px';
+          disc.style.height = (r * 2) + 'px';
+          place(disc, cx - r, cy - r);
+          disc.style.visibility = 'visible';
+        } else disc.style.visibility = 'hidden';
+        const oi = easeOut(span(p, B.outro[0], B.outro[1]));
+        outroEl.style.opacity = String(oi);
+        outroEl.style.transform = 'translate3d(0,' + ((1 - oi) * 24).toFixed(1) + 'px,0)';
+        outroEl.style.visibility = oi > 0 ? 'visible' : 'hidden';
+        root.style.setProperty('--isc-ink-ui', flood >= 1 ? CREAM : INK);
+
+        capEls.forEach((el, i) => {
+          const typedEl = typedEls[i];
+          if (!el || !typedEl) return;
+          const ab = B.cap[i];
+          let t = span(p, ab[0], ab[1]);
+          if (i === 0) t = Math.max(t, span(intro, 0.55, 1));
+          if (i === 2 || i === 3) t = grow >= 1 ? t : 0;
+          const text = CAPTIONS[i] || '';
+          const n = Math.round(text.length * clamp(t));
+          if (typedEl.dataset.n !== String(n)) {
+            typedEl.dataset.n = String(n);
+            if (typedEl.firstChild) typedEl.firstChild.nodeValue = text.slice(0, n);
+            else typedEl.appendChild(document.createTextNode(text.slice(0, n)));
+          }
+          const caret = typedEl.nextElementSibling;
+          if (caret) caret.style.display = t > 0 && t < 1 ? 'inline-block' : 'none';
+          el.style.visibility = t > 0 ? 'visible' : 'hidden';
+        });
+        if (chEl) {
+          const ch = p < B.aOut[1] ? 'I' : p < B.cIn[0] ? 'II' : 'III';
+          if (chEl.dataset.ch !== ch) { chEl.dataset.ch = ch; chEl.textContent = 'Ch. ' + ch + ' / III'; }
+        }
+        if (hintEl) hintEl.style.opacity = String(0.6 * span(intro, 0.8, 1) * (1 - span(p, 0.01, 0.05)));
+        raf = requestAnimationFrame(frame);
+      }
+
+      function startLoop() {
+        if (running) return;
+        running = true;
+        last = performance.now();
+        raf = requestAnimationFrame(frame);
+      }
+      function stopLoop() {
+        running = false;
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+      }
+      /* Observe the TRACK, not the sticky stage: IO tracks a sticky
+         element's flow box, so once the stage pins and its flow box
+         scrolls out of view the observer reports "not intersecting"
+         and the loop would freeze mid-comic. The track is in normal
+         flow and reliably intersects for the whole story. */
+      const visObs = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            if (t0 === null) t0 = performance.now();
+            onScroll();
+            startLoop();
+          } else stopLoop();
+        });
+      }, { threshold: 0 });
+      visObs.observe(track);
     })();
 
     // ── C. Active nav section highlight ──
